@@ -2,7 +2,14 @@
 
 import React, { useState, useEffect, Suspense } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Globe, Smartphone, Gamepad2, Send, ShieldCheck } from "lucide-react";
+import {
+  Globe,
+  Smartphone,
+  Gamepad2,
+  TrendingUp,
+  Send,
+  ShieldCheck,
+} from "lucide-react";
 import { supabase } from "@/lib/supabase/client";
 import { useToast } from "@/components/ui/Toast";
 import ServiceSelectModal from "@/components/ui/ServiceSelectModal";
@@ -22,6 +29,7 @@ function BookingForm() {
   const packageName = searchParams.get("package") || "";
   const rawService = (searchParams.get("service") || "web").toLowerCase();
 
+  // 🚀 ডিজিটাল মার্কেটিং সহ ৪টি সার্ভিসের সম্পূর্ণ মেটাডাটা
   const serviceMeta = {
     web: {
       name: "Web Development",
@@ -44,12 +52,21 @@ function BookingForm() {
       bg: "bg-purple-500/10",
       border: "border-purple-500/30",
     },
+    marketing: {
+      name: "Digital Marketing",
+      icon: TrendingUp,
+      color: "text-amber-400",
+      bg: "bg-amber-500/10",
+      border: "border-amber-500/30",
+    },
   }[
-    rawService.includes("game")
-      ? "game"
-      : rawService.includes("app")
-        ? "app"
-        : "web"
+    rawService.includes("marketing")
+      ? "marketing"
+      : rawService.includes("game")
+        ? "game"
+        : rawService.includes("app")
+          ? "app"
+          : "web"
   ];
 
   const [clientName, setClientName] = useState("");
@@ -126,12 +143,11 @@ function BookingForm() {
 
     setSubmitting(true);
     try {
-      // 🛠️ client_email যোগ করা হয়েছে যাতে Supabase-এ কার বুকিং স্পষ্ট রেকর্ড থাকে
       const { error } = await supabase.from("client_bookings").insert([
         {
           user_id: user.id,
           client_name: clientName.trim(),
-          client_email: clientEmail.trim().toLowerCase(), // 👈 এই ফিল্ডটি মিসিং ছিল
+          client_email: clientEmail.trim().toLowerCase(),
           client_phone: `+91${phone.trim()}`,
           service_type: serviceMeta.name,
           package_name: packageName,
@@ -194,7 +210,6 @@ function BookingForm() {
         className="rounded-3xl border border-[#1c2d66] bg-[#0e1838]/80 p-6 sm:p-8 backdrop-blur-xl space-y-5 shadow-2xl"
       >
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          {/* 🔒 নাম (ReadOnly) */}
           <BookingInputField
             label="Account Name (Verified)"
             name="name"
@@ -205,7 +220,6 @@ function BookingForm() {
             error={errors.name}
           />
 
-          {/* 🔒 ইমেইল (ReadOnly) */}
           <BookingInputField
             label="Email Address (Verified)"
             type="email"
@@ -217,7 +231,6 @@ function BookingForm() {
           />
         </div>
 
-        {/* ✍️ শুধু ফোন নম্বর ইউজার নিজে টাইপ করবে */}
         <BookingInputField
           label="WhatsApp Number *"
           type="tel"
@@ -245,7 +258,7 @@ function BookingForm() {
             rows={3}
             value={notes}
             onChange={(e) => setNotes(e.target.value)}
-            placeholder="Tell us about your requirements or reference designs..."
+            placeholder="Tell us about your requirements, social pages or goals..."
             className="w-full px-4 py-2.5 rounded-xl bg-[#0a1128] border border-[#1c2d66] text-white text-xs focus:outline-none focus:border-cyan-400 transition-all resize-none placeholder:text-slate-600"
           />
         </div>
@@ -253,7 +266,9 @@ function BookingForm() {
         <div className="p-3 rounded-xl bg-[#0a1128]/70 border border-[#1c2d66] flex items-center gap-2.5">
           <ShieldCheck className="w-4 h-4 text-cyan-400 shrink-0" />
           <p className="text-[11px] text-slate-400">
-            Milestone progress tracking & 100% source code handover guaranteed.
+            {rawService.includes("marketing")
+              ? "Monthly strategy reviews & direct performance tracking included."
+              : "Milestone progress tracking & 100% source code handover guaranteed."}
           </p>
         </div>
 

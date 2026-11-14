@@ -70,7 +70,7 @@ export default function ContactSection(): React.ReactNode {
           </p>
 
           <a
-            href="https://wa.me/918902709631?text=Hi%20Grow%20Tech,%20I%20want%20to%20discuss%20a%20project."
+            href="https://wa.me/918902709631"
             target="_blank"
             rel="noopener noreferrer"
             className="w-full py-3 px-4 rounded-xl bg-[#25D366] hover:bg-[#20ba5a] text-white font-bold text-xs flex items-center justify-center gap-2 transition-all active:scale-95"

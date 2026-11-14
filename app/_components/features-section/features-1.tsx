@@ -57,14 +57,14 @@ export default function Feature1() {
     <div className="bg-[#ffffff08] border border-[#ffffff14] p-6 lg:p-10 space-y-5 rounded-2xl">
       <div className="space-y-3 text-center lg:text-left">
         <h3 className="cabinet text-xl lg:text-2xl gradient-text">
-          Multi-Platform Digital Solutions
+          Zero Bloatware & Pure Speed
         </h3>
 
         <p className="garet text-gray-400">
-          We don&apos;t limit your vision to just one screen. From
-          high-performance web applications to native mobile experiences and
-          immersive games, we build across all platforms using the latest tech
-          stacks to ensure your business stays ahead.
+          No slow templates or heavy plugins. Whether we engineer high-speed
+          websites, smooth mobile apps, engaging 3D games, or marketing
+          funnels—we write clean modern code so your business platforms load
+          instantly on any device.
         </p>
       </div>
 

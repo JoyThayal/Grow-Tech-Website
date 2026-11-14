@@ -23,7 +23,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Grow Tech | Web, Mobile & Game Development",
+  title: "Grow Tech Digital Solutions | Web, Mobile & Game Development",
   description: "Building modern web applications and solutions.",
   icons: {
     icon: "/images/gt.png",

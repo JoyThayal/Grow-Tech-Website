@@ -22,12 +22,22 @@ export default function BookingHeader({
 }: BookingHeaderProps) {
   const ServiceIcon = serviceMeta.icon;
 
+  // 🔗 সঠিক সার্ভিসের প্যাকেজ পেজে ফেরত পাঠানোর লিঙ্ক নির্ধারণ
+  const getBackLink = () => {
+    if (rawService.includes("marketing")) return "/services/marketing";
+    if (rawService.includes("game")) return "/services/game";
+    if (rawService.includes("app")) return "/services/app";
+    return "/services";
+  };
+
+  const isMarketing = rawService.includes("marketing");
+
   return (
     <div className="space-y-6">
       {/* 🔙 ব্যাক লিংক */}
       <div className="flex items-center justify-between">
         <Link
-          href={rawService === "game" ? "/services/game" : "/services"}
+          href={getBackLink()}
           className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-400 hover:text-cyan-400 transition-colors"
         >
           <ArrowLeft className="w-4 h-4" />
@@ -57,7 +67,11 @@ export default function BookingHeader({
 
         <div className="flex items-center gap-2 text-xs text-slate-400 font-mono pt-1.5">
           <Clock className="w-3.5 h-3.5 text-cyan-400" />
-          <span>40% Advance • 60% on Final Delivery</span>
+          <span>
+            {isMarketing
+              ? "Monthly Subscription Model • Cancel Anytime"
+              : "40% Advance • 60% on Final Delivery"}
+          </span>
         </div>
       </div>
     </div>

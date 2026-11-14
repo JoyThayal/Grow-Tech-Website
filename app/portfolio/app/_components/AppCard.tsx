@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import { Play, Download } from "lucide-react";
 import { AppProject } from "../data";
@@ -23,6 +23,7 @@ export default function AppCard({
   onViewLive,
 }: AppCardProps): React.ReactNode {
   const [isOverlayVisible, setIsOverlayVisible] = useState(false);
+
   const projectSlug =
     project.slug || project.title.toLowerCase().replace(/\s+/g, "-") + "-app";
 
@@ -42,6 +43,54 @@ export default function AppCard({
   const hasUserRated = Boolean(
     user?.id && reviewsList.some((r) => r.userId === user.id),
   );
+
+  // 🚀 লগইন শেষে ফিরে আসলে: যদি ডাউনলোড করার জন্য গিয়ে থাকে, তবে রেটিং পপআপ বন্ধ করে সরাসরি ডাউনলোড হবে
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const pendingDownloadProject = sessionStorage.getItem(
+      "pending_download_slug",
+    );
+
+    // ইউজার লগইন হয়ে ফিরে এসেছে এবং এই প্রজেক্টের জন্যই ডাউনলোড পেন্ডিং ছিল
+    if (user && pendingDownloadProject === projectSlug) {
+      // ❌ রেটিং পপআপ যাতে না খোলে তা নিশ্চিত করা
+      setIsModalOpen(false);
+
+      // 🧹 স্টোরেজ ক্লিন করা
+      sessionStorage.removeItem("pending_download_slug");
+
+      // ✅ সরাসরি এপিকে ডাউনলোড শুরু
+      handleDownload();
+    }
+  }, [user, projectSlug, handleDownload, setIsModalOpen]);
+
+  // 🛡️ Get App বাটনে ক্লিক হ্যান্ডলার
+  const onGetAppClick = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    setIsOverlayVisible(false);
+
+    if (!user) {
+      // 📌 মনে রাখা হলো যে ইউজার ডাউনলোড করার জন্যই লগইন করতে যাচ্ছে
+      if (typeof window !== "undefined") {
+        sessionStorage.setItem("pending_download_slug", projectSlug);
+      }
+      handleLoginRedirect();
+      return;
+    }
+
+    // লগইন অলরেডি থাকলে সরাসরি ডাউনলোড
+    handleDownload();
+  };
+
+  // 🌟 রেটিং পপআপের সাইন-ইন ক্লিক
+  const onRatingLoginClick = () => {
+    // রেটিংয়ের জন্য গেলে ডাউনলোডের ফ্ল্যাগ ক্লিয়ার রাখা
+    if (typeof window !== "undefined") {
+      sessionStorage.removeItem("pending_download_slug");
+    }
+    handleLoginRedirect();
+  };
 
   return (
     <>
@@ -89,11 +138,7 @@ export default function AppCard({
               {project.apkUrl && (
                 <button
                   type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    handleDownload();
-                    setTimeout(() => setIsOverlayVisible(false), 500);
-                  }}
+                  onClick={onGetAppClick}
                   className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-slate-800 border border-white/20 text-white font-bold text-xs hover:bg-slate-700 transition-all shadow-lg cursor-pointer"
                 >
                   <Download className="w-4 h-4" />
@@ -140,6 +185,7 @@ export default function AppCard({
         </div>
       </div>
 
+      {/* 🌟 Rating Modal */}
       <RatingModal
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
@@ -152,7 +198,7 @@ export default function AppCard({
         requireDownload={true}
         hasDownloaded={hasDownloaded}
         onDownloadClick={handleDownload}
-        onLoginClick={handleLoginRedirect}
+        onLoginClick={onRatingLoginClick}
         onSubmitRating={handleSubmitRating}
       />
     </>

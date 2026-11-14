@@ -69,7 +69,7 @@ export default function Navbar() {
           {/* Logo */}
           <Link href="/" onClick={closeMenu} className="shrink-0">
             <Image
-              src="/images/growtech-logo.png"
+              src="/images/grow-horizontal.png"
               width={140}
               height={40}
               priority

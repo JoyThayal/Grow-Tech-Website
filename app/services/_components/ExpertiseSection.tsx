@@ -7,6 +7,7 @@ import {
   Globe,
   Smartphone,
   Gamepad2,
+  TrendingUp,
   ArrowRight,
   Sparkles,
 } from "lucide-react";
@@ -67,15 +68,29 @@ const services: ServiceItem[] = [
     badgeColor: "border-purple-400/30 bg-purple-950/50 text-purple-300",
     accentText: "text-purple-400",
   },
+  {
+    id: "marketing",
+    title: "Digital Marketing",
+    tagline:
+      "Targeted Meta ads, high-converting sales funnels, and data analytics to turn online traffic into real revenue.",
+    href: "/services/marketing",
+    badge: "Ads & Funnels",
+    imageSrc: "/services-images/digital-marketing.png",
+    IconComponent: TrendingUp,
+    glowColor:
+      "group-hover:border-amber-400/60 group-hover:shadow-[0_0_35px_rgba(245,158,11,0.2)]",
+    badgeColor: "border-amber-400/30 bg-amber-950/50 text-amber-300",
+    accentText: "text-amber-400",
+  },
 ];
 
 export default function ExpertiseSection() {
   return (
     <section
       id="expertise"
-      className="w-full px-4 sm:px-6 lg:px-12 py-24 relative overflow-hidden"
+      className="w-full px-4 sm:px-6 lg:px-8 py-24 relative overflow-hidden"
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto w-full">
         {/* Header */}
         <div className="mb-14 text-center max-w-3xl mx-auto space-y-3">
           <span className="golden-tag inline-block">OUR SERVICES</span>
@@ -84,20 +99,20 @@ export default function ExpertiseSection() {
             <span className="gradient-text">Services We Provide</span>
           </h2>
           <p className="garet text-xs sm:text-sm text-slate-400">
-            High-performance web, mobile app, and game development tailored to
-            bring your ideas to life.
+            High-performance web, mobile app, game development, and
+            result-driven digital marketing tailored to grow your business.
           </p>
         </div>
 
-        {/* 🚀 পাশাপাশি ৩টি কার্ড গ্রিড */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
+        {/* 🚀 ৪টি কার্ড গ্রিড (ডেস্কটপে ৪ কলাম, ট্যাবলেটে ২ কলাম, মোবাইলে ১ কলাম) */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
           {services.map((service) => {
             const Icon = service.IconComponent;
 
             return (
               <div
                 key={service.id}
-                className={`group relative flex flex-col justify-between rounded-3xl border border-[#1c2d66] bg-[#0c1533]/80 p-5 sm:p-6 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 hover:bg-[#0e1838] ${service.glowColor}`}
+                className={`group relative flex flex-col justify-between rounded-3xl border border-[#1c2d66] bg-[#0c1533]/80 p-5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 hover:bg-[#0e1838] ${service.glowColor}`}
               >
                 <div>
                   {/* 🖼️ ইমেজ কন্টেইনার (16:9 ব্যানার) */}
@@ -107,7 +122,7 @@ export default function ExpertiseSection() {
                       alt={service.title}
                       fill
                       className="object-cover transition-transform duration-500 group-hover:scale-105"
-                      sizes="(max-width: 768px) 100vw, 33vw"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 25vw"
                     />
                     {/* ডার্ক গ্রেডিয়েন্ট ওভারলে */}
                     <div className="absolute inset-0 bg-linear-to-t from-slate-950/80 via-transparent to-transparent z-10" />
