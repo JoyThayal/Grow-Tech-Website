@@ -66,7 +66,7 @@ export default function StickyScrollSolutions() {
   }, []);
 
   return (
-    <section className="relative w-full py-16 sm:py-24 lg:py-36 px-4 sm:px-8 lg:px-20 bg-[#070e1c] text-white border-t border-cyan-500/15">
+    <section className="relative w-full py-8 lg:py-36 px-4 lg:px-20 bg-[#070e1c] text-white border-t border-cyan-500/15">
       {/* Editorial Header */}
       <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 pb-10 sm:pb-16 border-b border-white/10 max-w-7xl mx-auto">
         <div className="space-y-2 sm:space-y-3">

@@ -14,7 +14,7 @@ const showcaseItems = [
     desc: "Custom high-converting web apps engineered for speed.",
     icon: Laptop,
     image: "/images/hero-web.png",
-    src: "https://res.cloudinary.com/inwomltf/video/upload/v1794587183/535fd0e40bc7e789bc54d1e9d5039b63_720w.mp4",
+    src: "https://res.cloudinary.com/inwomltf/video/upload/q_auto,f_auto/v1794587183/535fd0e40bc7e789bc54d1e9d5039b63_720w.mp4",
   },
   {
     id: "02",
@@ -23,7 +23,7 @@ const showcaseItems = [
     desc: "Ultra-responsive mobile experiences with clean architecture.",
     icon: Smartphone,
     image: "/images/hero-app.png",
-    src: "https://res.cloudinary.com/inwomltf/video/upload/v1794587182/b764c237f7b5b718f3f2da04daf70a4c_720w.mp4",
+    src: "https://res.cloudinary.com/inwomltf/video/upload/q_auto,f_auto/v1794587182/b764c237f7b5b718f3f2da04daf70a4c_720w.mp4",
   },
   {
     id: "03",
@@ -32,7 +32,7 @@ const showcaseItems = [
     desc: "Immersive physics, graphics, and addictive gameplay loops.",
     icon: Gamepad2,
     image: "/images/hero-game.png",
-    src: "https://res.cloudinary.com/inwomltf/video/upload/v1794587190/0474793c00883a96567ca3d3b589a6ce_t4.mp4",
+    src: "https://res.cloudinary.com/inwomltf/video/upload/q_auto,f_auto/v1794587190/0474793c00883a96567ca3d3b589a6ce_t4.mp4",
   },
   {
     id: "04",
@@ -41,7 +41,7 @@ const showcaseItems = [
     desc: "Targeted campaigns and funnels that maximize conversion.",
     icon: TrendingUp,
     image: "/images/hero-marketing.png",
-    src: "https://res.cloudinary.com/inwomltf/video/upload/v1794587183/535fd0e40bc7e789bc54d1e9d5039b63_720w.mp4",
+    src: "https://res.cloudinary.com/inwomltf/video/upload/q_auto,f_auto/v1794639102/gemini_generated_video_fc9fa524.mp4",
   },
 ];
 
@@ -53,12 +53,12 @@ export default function EditorialShowcaseHero() {
     if (isPaused) return;
     const timer = setInterval(() => {
       setActiveTab((prev) => (prev + 1) % showcaseItems.length);
-    }, 4000);
+    }, 10000);
     return () => clearInterval(timer);
   }, [isPaused]);
 
   return (
-    <section className="relative min-h-screen w-full flex flex-col justify-between overflow-hidden px-4 sm:px-8 lg:px-20 pt-20 pb-8 sm:pb-12 bg-[#08101f] text-white">
+    <section className="relative min-h-auto w-full flex flex-col justify-between overflow-hidden px-2 sm:px-8 lg:px-20 pt-2 lg:pt-8 pb-2 lg:pb-8 bg-[#08101f] text-white">
       {/* 🌌 Blue Ambient Glow */}
       <div className="absolute inset-0 -z-10 pointer-events-none">
         <div className="absolute inset-0 bg-linear-to-b from-[#0e1a32] via-[#091224] to-[#070e1c]" />
@@ -66,25 +66,96 @@ export default function EditorialShowcaseHero() {
         <div className="absolute bottom-10 right-10 w-100 h-75 bg-blue-500/20 blur-[120px] rounded-full" />
       </div>
 
-      {showcaseItems.map((item, idx) => (
-        <div
-          key={item.id}
-          className={`absolute inset-0 transition-all duration-700 ease-in-out pointer-events-none ${
-            activeTab === idx
-              ? "opacity-100 scale-100 blur-0"
-              : "opacity-0 scale-105 blur-[2px]"
-          }`}
-        >
-          <video
-            autoPlay
-            loop
-            playsInline
-            muted
-            src={item.src}
-            className="h-full w-full object-cover"
-          ></video>
+      <div className="hidden md:block absolute inset-0 -z-10 pointer-events-none overflow-hidden">
+        <div className="absolute inset-0 bg-linear-to-b from-[#0e1a32]/80 via-[#091224]/80 to-[#070e1c]/90 z-10" />
+        {showcaseItems.map((item, idx) => (
+          <div
+            key={item.id}
+            className={`absolute inset-0 transition-all duration-700 ease-in-out ${
+              activeTab === idx
+                ? "opacity-30 scale-100 blur-0"
+                : "opacity-0 scale-105 blur-[2px]"
+            }`}
+          >
+            <video
+              autoPlay
+              loop
+              playsInline
+              muted
+              src={item.src}
+              className="h-full w-full object-cover"
+            />
+          </div>
+        ))}
+      </div>
+
+      {/* 📱 2. মোবাইল ভিডিও ব্যানার (যার ওপর হেডিংটা ওভারলে হিসেবে থাকবে) */}
+      <div
+        className="block md:hidden w-full max-w-md mx-auto relative rounded-2xl overflow-hidden mb-3 border border-cyan-500/20 bg-blue-950/40 shadow-2xl"
+        onMouseEnter={() => setIsPaused(true)}
+        onMouseLeave={() => setIsPaused(false)}
+      >
+        {/* ভিডিও ফ্রেম */}
+        <div className="relative aspect-video w-full">
+          {showcaseItems.map((item, idx) => (
+            <div
+              key={item.id}
+              className={`absolute inset-0 transition-all duration-700 ease-in-out ${
+                activeTab === idx
+                  ? "opacity-100 scale-100"
+                  : "opacity-0 scale-105"
+              }`}
+            >
+              <video
+                autoPlay
+                loop
+                playsInline
+                muted
+                src={item.src}
+                className="h-full w-full object-cover bg-black/60 opacity-50"
+              />
+            </div>
+          ))}
+
+          {/* 🔥 ভিডিওর ওপর ওভারলে (Overlay) হিসেবে হেডিং */}
+          <div className="absolute inset-0 z-20 flex items-center justify-center p-4 bg-linear-to-t from-[#08101f]/90 via-[#08101f]/40 to-transparent text-center">
+            <h1 className="text-xl sm:text-2xl tracking-tight leading-[1.1] uppercase font-bold text-white drop-shadow-lg">
+              BUILD A DIGITAL BRAND <br />
+              <span className="font-serif italic font-bold text-transparent bg-clip-text bg-linear-to-r from-cyan-300 via-blue-200 to-indigo-300">
+                PEOPLE ACTUALLY TRUST.
+              </span>
+            </h1>
+          </div>
         </div>
-      ))}
+
+        {/* শুধু আইকনযুক্ত মোবাইল ট্যাব ডক */}
+        <div className="w-full flex items-center justify-between gap-1 p-1.5 rounded-b-2xl bg-[#081326]/80 backdrop-blur-xl border-t border-cyan-500/20 shadow-lg">
+          {showcaseItems.map((item, idx) => {
+            const isActive = activeTab === idx;
+            const TabIcon = item.icon;
+
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => setActiveTab(idx)}
+                className="relative flex-1 flex items-center justify-center py-2 px-3 rounded-xl transition-colors duration-200 outline-none cursor-pointer"
+              >
+                {isActive && (
+                  <motion.div
+                    layoutId="mobileActiveTabPill"
+                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    className="absolute inset-0 rounded-xl bg-cyan-500/20 border border-cyan-400/50 shadow-[0_0_15px_rgba(6,182,212,0.3)]"
+                  />
+                )}
+                <TabIcon
+                  className={`relative z-10 w-4 h-4 shrink-0 ${isActive ? "text-cyan-300" : "text-slate-400"}`}
+                />
+              </button>
+            );
+          })}
+        </div>
+      </div>
 
       {/* Top Editorial Label */}
       <div className="relative z-10 flex items-center justify-between border-b border-cyan-500/20 pb-3 sm:pb-4 text-[11px] sm:text-xs font-mono text-cyan-200/70">
@@ -95,10 +166,10 @@ export default function EditorialShowcaseHero() {
       </div>
 
       {/* Main Grid: বামে কনটেন্ট + ডানে (কার্ড + ট্যাব বোতাম) */}
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center my-auto py-6 sm:py-8">
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center py-6 sm:py-8">
         {/* Left Column: Headlines & CTA */}
         <div className="lg:col-span-7 space-y-5">
-          <h1 className="text-3xl sm:text-5xl lg:text-[3.8rem] xl:text-[4.2rem] tracking-tight leading-[1.08] uppercase font-light">
+          <h1 className="text-3xl sm:text-5xl lg:text-[3.8rem] xl:text-[4.2rem] tracking-tight leading-[1.08] uppercase font-light hidden md:block">
             BUILD A DIGITAL BRAND <br />
             <span className="font-serif italic font-normal text-transparent bg-clip-text bg-linear-to-r from-cyan-300 via-blue-200 to-indigo-300">
               PEOPLE ACTUALLY TRUST.
@@ -134,7 +205,7 @@ export default function EditorialShowcaseHero() {
 
         {/* Right Column: 1:1 Showcase Card + নিচে স্লিক কন্ট্রোল ডক */}
         <div
-          className="lg:col-span-5 w-full max-w-md sm:max-w-lg mx-auto lg:max-w-105 flex flex-col items-center gap-3"
+          className="lg:col-span-5 w-full max-w-md sm:max-w-lg mx-auto lg:max-w-105 flex-col items-center gap-3 hidden md:block"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
@@ -186,7 +257,7 @@ export default function EditorialShowcaseHero() {
                 >
                   {isActive && (
                     <motion.div
-                      layoutId="activeDockIndicator"
+                      layoutId="desktopActiveTabPill"
                       transition={{
                         type: "spring",
                         stiffness: 380,
