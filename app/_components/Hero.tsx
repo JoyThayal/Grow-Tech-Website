@@ -59,34 +59,25 @@ export default function EditorialShowcaseHero() {
 
   return (
     <section className="relative min-h-auto w-full flex flex-col justify-between overflow-hidden px-2 sm:px-8 lg:px-20 pt-2 lg:pt-8 pb-2 lg:pb-8 bg-[#08101f] text-white">
-      {/* 🌌 Blue Ambient Glow */}
-      <div className="absolute inset-0 -z-10 pointer-events-none">
-        <div className="absolute inset-0 bg-linear-to-b from-[#0e1a32] via-[#091224] to-[#070e1c]" />
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-175 lg:w-237.5 h-125 bg-linear-to-tr from-cyan-500/25 via-blue-600/35 to-indigo-600/30 blur-[110px] rounded-full" />
-        <div className="absolute bottom-10 right-10 w-100 h-75 bg-blue-500/20 blur-[120px] rounded-full" />
-      </div>
+      {/* 🌌 Blue Ambient Glow & Background Video Layer */}
+      <div className="absolute inset-0 z-10 pointer-events-none overflow-hidden">
 
-      <div className="hidden md:block absolute inset-0 -z-10 pointer-events-none overflow-hidden">
-        <div className="absolute inset-0 bg-linear-to-b from-[#0e1a32]/80 via-[#091224]/80 to-[#070e1c]/90 z-10" />
+        {/* Desktop Background Video Loop */}
         {showcaseItems.map((item, idx) => (
-          <div
+          <video
             key={item.id}
-            className={`absolute inset-0 transition-all duration-700 ease-in-out ${
-              activeTab === idx
-                ? "opacity-30 scale-100 blur-0"
-                : "opacity-0 scale-105 blur-[2px]"
+            autoPlay
+            loop
+            playsInline
+            muted
+            preload="auto"
+            src={item.src}
+            className={`hidden md:block absolute inset-0 h-full w-full object-cover transition-all duration-1000 ease-in-out ${
+              activeTab === idx ? "opacity-30 scale-100" : "opacity-0 scale-105"
             }`}
-          >
-            <video
-              autoPlay
-              loop
-              playsInline
-              muted
-              src={item.src}
-              className="h-full w-full object-cover"
-            />
-          </div>
+          />
         ))}
+
       </div>
 
       {/* 📱 2. মোবাইল ভিডিও ব্যানার (যার ওপর হেডিংটা ওভারলে হিসেবে থাকবে) */}

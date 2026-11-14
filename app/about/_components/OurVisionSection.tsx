@@ -76,7 +76,7 @@ export default function OurVisionSection() {
             {/* মেইন ইমেজ কন্টেইনার */}
             <div className="relative aspect-square w-64 sm:w-80 md:w-96 lg:w-105 rounded-3xl border border-white/10 bg-linear-to-b from-white/5 to-transparent p-6 shadow-2xl backdrop-blur-md transition-transform duration-500 group-hover:scale-[1.02]">
               <Image
-                src="/images/growtech.png"
+                src="/images/grow-vertical.png"
                 alt="Grow Tech Logo"
                 fill
                 priority

@@ -21,8 +21,52 @@ import {
   Camera,
   Image as ImageIcon,
   Sliders,
+  Globe,
+  Smartphone,
+  Gamepad2,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase/client";
+import UniverseFilterBar, {
+  FilterTabItem,
+  FilterOptionItem,
+} from "@/components/ui/UniverseFilterBar"; // তোমার পাথ অনুযায়ী সেট করে নিও
+
+// ১. ওপরের মেইন সার্ভিস ট্যাবগুলোর লিস্ট
+const serviceTabs: FilterTabItem[] = [
+  { id: "web", label: "Web", fullLabel: "Web Development", icon: Globe },
+  { id: "app", label: "Apps", fullLabel: "App Development", icon: Smartphone },
+  { id: "game", label: "Games", fullLabel: "Game Development", icon: Gamepad2 },
+  {
+    id: "marketing",
+    label: "Marketing",
+    fullLabel: "Digital Marketing",
+    icon: TrendingUp,
+  },
+];
+
+// ২. মার্কেটিং পেজের সাব-ফিল্টার অপশনগুলো
+const marketingFilterOptions: FilterOptionItem[] = [
+  {
+    id: "all",
+    label: "All Packages",
+    desc: "View all social media & ad plans",
+  },
+  {
+    id: "starter",
+    label: "Starter (₹2,999)",
+    desc: "Build a clean social media presence",
+  },
+  {
+    id: "growth",
+    label: "Growth + Reels (₹5,999)",
+    desc: "Regular posts & engaging short videos",
+  },
+  {
+    id: "promotion",
+    label: "Promotion + Ads (₹9,999)",
+    desc: "Combine content with targeted local ads",
+  },
+];
 
 interface MarketingPackage {
   id: string;
@@ -145,7 +189,6 @@ const marketingPackages: MarketingPackage[] = [
   },
 ];
 
-// 🛠️ ইন্ডিভিজুয়াল অতিরিক্ত ক্রিয়েটিভ সার্ভিসসমূহ (Add-ons)
 const additionalServices = [
   {
     name: "Single Promotional Poster",
@@ -187,14 +230,21 @@ const additionalServices = [
 
 export default function DigitalMarketingServicesPage() {
   const router = useRouter();
-  const [filter, setFilter] = useState<
-    "all" | "starter" | "growth" | "promotion"
-  >("all");
+  const [activeTab, setActiveTab] = useState("marketing");
+  const [selectedFilter, setSelectedFilter] = useState("all");
+
+  const handleTabChange = (tabId: string) => {
+    setActiveTab(tabId);
+    if (tabId === "web") router.push("/services/web");
+    if (tabId === "app") router.push("/services/app");
+    if (tabId === "game") router.push("/services/game");
+    if (tabId === "marketing") router.push("/services/marketing");
+  };
 
   const filteredPackages =
-    filter === "all"
+    selectedFilter === "all"
       ? marketingPackages
-      : marketingPackages.filter((p) => p.category === filter);
+      : marketingPackages.filter((p) => p.category === selectedFilter);
 
   const handleBooking = async (packageName: string) => {
     const targetUrl = `/booking?service=marketing&package=${encodeURIComponent(packageName)}`;
@@ -210,7 +260,21 @@ export default function DigitalMarketingServicesPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#0a1128] text-white py-16 lg:py-24 px-4 sm:px-6 lg:px-12 relative overflow-hidden">
+    <main className="min-h-screen bg-[#0a1128] text-white py-12 lg:py-20 px-4 sm:px-6 lg:px-12 relative overflow-hidden">
+      {/* 🎛️ প্রিমিয়াম ইউনিভার্স ফিল্টার বার */}
+      <div className="max-w-4xl mx-auto mb-12">
+        <UniverseFilterBar
+          tabs={serviceTabs}
+          activeTab={activeTab}
+          onTabChange={handleTabChange}
+          options={marketingFilterOptions}
+          selectedOption={selectedFilter}
+          onOptionChange={setSelectedFilter}
+          filterLabel="Marketing Plan"
+          layoutId="serviceMainActiveTabPill"
+        />
+      </div>
+
       {/* 🌌 Background Warm Golden Glows */}
       <div className="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 -z-10 h-96 w-full max-w-5xl rounded-full bg-amber-500/10 blur-[160px]" />
       <div className="pointer-events-none absolute bottom-20 right-10 -z-10 h-96 w-96 rounded-full bg-amber-600/10 blur-[150px]" />
@@ -235,29 +299,6 @@ export default function DigitalMarketingServicesPage() {
             create eye-catching posters, short video Reels, and run local ads so
             you can focus on your business.
           </p>
-
-          {/* 🏷️ Filter Tabs */}
-          <div className="flex flex-wrap items-center justify-center gap-2 pt-4">
-            {[
-              { label: "All Packages", val: "all" },
-              { label: "Starter (₹2,999)", val: "starter" },
-              { label: "Growth + Reels (₹5,999)", val: "growth" },
-              { label: "Promotion + Ads (₹9,999)", val: "promotion" },
-            ].map((tab) => (
-              <button
-                key={tab.val}
-                type="button"
-                onClick={() => setFilter(tab.val as typeof filter)}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all cursor-pointer ${
-                  filter === tab.val
-                    ? "bg-amber-500 text-slate-950 font-bold shadow-[0_0_15px_rgba(245,158,11,0.4)]"
-                    : "border border-[#1c2d66] bg-[#0c1533]/80 text-slate-400 hover:text-white hover:border-amber-500/30"
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
         </div>
 
         {/* 🚀 ৩টি মূল মাসিক প্যাকেজ গ্রিড */}

@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import Link from "next/link";
 import {
   Gamepad2,
   Box,
@@ -11,9 +10,57 @@ import {
   Map,
   Wrench,
   ArrowRight,
-  Sparkles,
+  Globe,
+  Smartphone,
+  TrendingUp,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase/client";
+import UniverseFilterBar, {
+  FilterTabItem,
+  FilterOptionItem,
+} from "@/components/ui/UniverseFilterBar"; // তোমার পাথ অনুযায়ী সেট করে নিও
+
+// ১. ওপরের মেইন সার্ভিস ট্যাবগুলোর লিস্ট
+const serviceTabs: FilterTabItem[] = [
+  { id: "web", label: "Web", fullLabel: "Web Development", icon: Globe },
+  { id: "app", label: "Apps", fullLabel: "App Development", icon: Smartphone },
+  { id: "game", label: "Games", fullLabel: "Game Development", icon: Gamepad2 },
+  {
+    id: "marketing",
+    label: "Marketing",
+    fullLabel: "Digital Marketing",
+    icon: TrendingUp,
+  },
+];
+
+// ২. গেম পেজের সাব-ফিল্টার অপশনগুলো
+const gameFilterOptions: FilterOptionItem[] = [
+  {
+    id: "all",
+    label: "All Services",
+    desc: "View all game development & asset services",
+  },
+  {
+    id: "3d",
+    label: "3D Models",
+    desc: "Hard-surface and low-poly optimized assets",
+  },
+  {
+    id: "code",
+    label: "C# Mechanics",
+    desc: "Core character movement & script logic",
+  },
+  {
+    id: "design",
+    label: "UI & Levels",
+    desc: "Game HUD, menus & environment design",
+  },
+  {
+    id: "optimization",
+    label: "Optimization",
+    desc: "Bug fixing & solid 60 FPS performance",
+  },
+];
 
 interface GameService {
   id: string;
@@ -84,14 +131,21 @@ const gameServices: GameService[] = [
 
 export default function GameServicesPage() {
   const router = useRouter();
-  const [filter, setFilter] = useState<
-    "all" | "3d" | "code" | "design" | "optimization"
-  >("all");
+  const [activeTab, setActiveTab] = useState("game");
+  const [selectedFilter, setSelectedFilter] = useState("all");
+
+  const handleTabChange = (tabId: string) => {
+    setActiveTab(tabId);
+    if (tabId === "web") router.push("/services/web");
+    if (tabId === "app") router.push("/services/app");
+    if (tabId === "game") router.push("/services/game");
+    if (tabId === "marketing") router.push("/services/marketing");
+  };
 
   const filteredServices =
-    filter === "all"
+    selectedFilter === "all"
       ? gameServices
-      : gameServices.filter((s) => s.category === filter);
+      : gameServices.filter((s) => s.category === selectedFilter);
 
   const handleBooking = async (packageName: string) => {
     const targetUrl = `/booking?service=game&package=${encodeURIComponent(packageName)}`;
@@ -107,7 +161,21 @@ export default function GameServicesPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#0a1128] text-white py-16 lg:py-24 px-4 sm:px-6 lg:px-12 relative overflow-hidden">
+    <main className="min-h-screen bg-[#0a1128] text-white py-12 lg:py-20 px-4 sm:px-6 lg:px-12 relative overflow-hidden">
+      {/* 🎛️ প্রিমিয়াম ইউনিভার্স ফিল্টার বার */}
+      <div className="max-w-4xl mx-auto mb-12">
+        <UniverseFilterBar
+          tabs={serviceTabs}
+          activeTab={activeTab}
+          onTabChange={handleTabChange}
+          options={gameFilterOptions}
+          selectedOption={selectedFilter}
+          onOptionChange={setSelectedFilter}
+          filterLabel="Game Service"
+          layoutId="serviceMainActiveTabPill"
+        />
+      </div>
+
       {/* 💜 Purple Gaming Auroras */}
       <div className="pointer-events-none absolute top-10 left-1/2 -translate-x-1/2 -z-10 h-96 w-full max-w-5xl rounded-full bg-purple-600/15 blur-[150px]" />
       <div className="pointer-events-none absolute bottom-20 right-10 -z-10 h-96 w-96 rounded-full bg-violet-500/10 blur-[150px]" />
@@ -131,30 +199,6 @@ export default function GameServicesPage() {
             Modular game assets, responsive UI, robust C# mechanics, and engine
             performance optimization tailored for indie devs and mobile studios.
           </p>
-
-          {/* 🏷️ Game Filter Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2 pt-4">
-            {[
-              { label: "All Services", val: "all" },
-              { label: "3D Models", val: "3d" },
-              { label: "C# Mechanics", val: "code" },
-              { label: "UI & Levels", val: "design" },
-              { label: "Optimization", val: "optimization" },
-            ].map((tab) => (
-              <button
-                key={tab.val}
-                type="button"
-                onClick={() => setFilter(tab.val as typeof filter)}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all cursor-pointer ${
-                  filter === tab.val
-                    ? "bg-purple-600 text-white shadow-[0_0_15px_rgba(168,85,247,0.4)]"
-                    : "border border-[#1c2d66] bg-[#0c1533]/80 text-slate-400 hover:text-white hover:border-purple-500/30"
-                }`}
-              >
-                {tab.label}
-              </button>
-            ))}
-          </div>
         </div>
 
         {/* 🚀 ৩-কলাম স্লিম কার্ড গ্রিড */}
