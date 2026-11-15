@@ -5,6 +5,7 @@ import { motion, AnimatePresence } from "motion/react";
 import { Briefcase, Sparkles, Layers } from "lucide-react";
 import WebHeader from "./_components/WebHeader";
 import WebProjectCard from "./_components/WebProjectCard";
+import PortfolioTabs from "../_components/PortfolioTabs";
 import UniverseFilterBar, {
   FilterTabItem,
   FilterOptionItem,
@@ -72,6 +73,7 @@ export default function WebUniversePage(): React.ReactNode {
   return (
     <main className="min-h-screen text-white px-3 sm:px-6 py-10 sm:py-16">
       <div className="mx-auto max-w-7xl">
+        <PortfolioTabs />
         <WebHeader />
 
         {/* 🎛️ মাত্র কয়েক লাইনে রিইউজেবল ফিল্টার বার */}

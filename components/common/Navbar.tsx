@@ -64,7 +64,7 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-50 border-b border-[#1c2d66] bg-[#0a1128]/85 backdrop-blur-xl">
+      <header className="sticky top-0 z-50 border-b border-[#1c2d66] bg-[#08101f]/85 backdrop-blur-xl">
         <nav className="relative mx-auto flex h-16 md:h-20 items-center justify-between px-4 sm:px-6 lg:px-12">
           {/* Logo */}
           <Link href="/" onClick={closeMenu} className="shrink-0">

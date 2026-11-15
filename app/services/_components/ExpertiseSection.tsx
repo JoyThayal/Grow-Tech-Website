@@ -88,7 +88,7 @@ export default function ExpertiseSection() {
   return (
     <section
       id="expertise"
-      className="w-full px-4 sm:px-6 lg:px-8 py-16 relative overflow-hidden"
+      className="w-full px-4 sm:px-6 lg:px-8 py-10 lg:py-20 relative overflow-hidden"
     >
       <div className="mx-auto w-full">
         {/* Header */}

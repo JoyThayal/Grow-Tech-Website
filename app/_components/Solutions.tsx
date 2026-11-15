@@ -70,9 +70,6 @@ export default function StickyScrollSolutions() {
       {/* Editorial Header */}
       <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-4 sm:gap-6 pb-10 sm:pb-16 border-b border-white/10 max-w-7xl mx-auto">
         <div className="space-y-2 sm:space-y-3">
-          <span className="text-[10px] sm:text-[11px] font-mono uppercase tracking-[0.25em] text-cyan-300">
-            Disciplines / 2026
-          </span>
           <h2 className="text-2xl sm:text-4xl lg:text-6xl font-light tracking-tight uppercase leading-tight">
             What We{" "}
             <span className="font-serif italic font-normal text-transparent bg-clip-text bg-linear-to-r from-cyan-300 via-blue-200 to-indigo-300">

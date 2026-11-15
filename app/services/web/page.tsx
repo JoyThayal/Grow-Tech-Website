@@ -68,6 +68,8 @@ interface PricingPlan {
   popular?: boolean;
   category: "starter" | "growth" | "enterprise";
   tagline: string;
+  marketPrice: string;
+  discount: string;
   price: string;
   deliveryDays: string;
   revisions: string;
@@ -81,22 +83,24 @@ interface PricingPlan {
 const plans: PricingPlan[] = [
   {
     id: "single-page",
-    name: "1-Page Business Website",
+    name: "Basic Business Website",
     category: "starter",
     tagline:
       "A clean, modern single-page website to launch your business online and get direct WhatsApp leads.",
-    price: "₹4,999",
+    marketPrice: "₹4,999",
+    discount: "20% OFF",
+    price: "₹3,999",
     deliveryDays: "3–5 Days Delivery",
     revisions: "2 Free Revisions",
     freeSupport: "7 Days Free Support",
-    renewal: "₹2,000 / year (Domain & Maintenance)",
+    renewal: "Based on domain & hosting current budget",
     icon: Globe,
     features: [
       "Custom 1-Page Design for Your Business",
       "100% Mobile & Tablet Responsive",
-      "Free 1 Year Domain (.com or .in)",
       "Direct One-Tap WhatsApp Button",
       "Google Maps Location Setup",
+      "Domain charge client payble",
     ],
     ctaText: "Get 1-Page Website",
   },
@@ -108,17 +112,22 @@ const plans: PricingPlan[] = [
     category: "growth",
     tagline:
       "A full 4–5 page website to showcase your brand, rank higher on Google, and win customer trust.",
-    price: "₹9,999",
-    deliveryDays: "6–8 Days Delivery",
+    marketPrice: "₹9,999",
+    discount: "20% OFF",
+    price: "₹7,999",
+    deliveryDays: "15-20 Days Delivery",
     revisions: "3 Free Revisions",
-    freeSupport: "14 Days Free Support",
-    renewal: "₹2,500 / year (Domain, Hosting & Care)",
+    freeSupport: "30 Days Free Support",
+    renewal: "Based on domain & hosting current budget",
     icon: Layers,
     features: [
-      "Full 4 to 5 Pages (Home, About, Services, Gallery, Contact)",
+      "Full 4 to 5 Pages (e.g. Home, About, Services, Gallery, Contact)",
       "Built with Next.js for Instant Speed",
       "Local Google SEO (Findable in Your City)",
       "Direct Email Contact & Inquiry Forms",
+      "Whatsapp & Google map Integration",
+      "Social media link attachments",
+      "Product / service booking form creation",
     ],
     ctaText: "Get Complete Website",
   },
@@ -129,10 +138,12 @@ const plans: PricingPlan[] = [
     category: "enterprise",
     tagline:
       "For businesses that need customer logins, private data management, or an online dashboard.",
-    price: "₹18,999",
-    deliveryDays: "12–15 Days Delivery",
+    marketPrice: "₹29,999",
+    discount: "20% OFF",
+    price: "₹23,999",
+    deliveryDays: "30-40 Days Delivery",
     revisions: "Unlimited during Dev",
-    freeSupport: "30 Days Full Support",
+    freeSupport: "60 Days Full Support",
     renewal: "Custom Annual Cloud Maintenance",
     icon: Database,
     features: [
@@ -140,6 +151,9 @@ const plans: PricingPlan[] = [
       "Customer Login & Sign Up (Google/Email)",
       "Secure Cloud Database Storage",
       "Private Admin Control Dashboard",
+      "Unlimited pages",
+      "social media attachments",
+      "Custom features as per client requirements",
     ],
     ctaText: "Build Custom Portal",
   },
@@ -149,7 +163,9 @@ const plans: PricingPlan[] = [
     category: "growth",
     tagline:
       "Give your slow or outdated website a modern, fast, and mobile-friendly new look.",
-    price: "₹5,999",
+    marketPrice: "₹8,999",
+    discount: "20% OFF",
+    price: "₹7,199",
     deliveryDays: "4–6 Days Delivery",
     revisions: "2 Free Revisions",
     freeSupport: "10 Days Post-Launch Support",
@@ -276,15 +292,30 @@ export default function ServicesPage() {
                     {plan.tagline}
                   </p>
 
-                  <div className="p-4 rounded-2xl border border-[#1c2d66]/60 bg-[#121f48]/40 mb-6 flex justify-between items-center">
-                    <div>
-                      <span className="cabinet text-3xl font-extrabold text-cyan-400">
+                  <div className="p-4 rounded-2xl border border-[#1c2d66]/60 bg-[#121f48]/40 mb-6">
+                    {/* 🏷️ ওপরে আসল দাম কাটা অবস্থায় এবং ডিসকাউন্ট ব্যাজ */}
+                    {plan.marketPrice && (
+                      <div className="flex items-center gap-2 mb-1">
+                        <span className="text-xs sm:text-sm text-slate-400 line-through font-mono">
+                          {plan.marketPrice}
+                        </span>
+                        {plan.discount && (
+                          <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                            {plan.discount}
+                          </span>
+                        )}
+                      </div>
+                    )}
+
+                    {/* 💰 বর্তমান অফার প্রাইস */}
+                    <div className="flex items-baseline gap-1.5">
+                      <span className="cabinet text-2xl sm:text-3xl font-extrabold text-cyan-400">
                         {plan.price}
                       </span>
-                      <p className="text-[11px] text-slate-400 mt-0.5">
-                        40% Advance • 60% on Delivery
-                      </p>
                     </div>
+                    <p className="text-[11px] text-slate-400 mt-0.5">
+                      40% Advance • 60% on Delivery
+                    </p>
                   </div>
 
                   <div className="mb-6">

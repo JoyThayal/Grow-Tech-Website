@@ -3,7 +3,7 @@ import Button from "@/components/ui/Button";
 
 const HeroSection = () => {
   return (
-    <section className="relative flex min-h-auto w-full items-center overflow-hidden px-2 sm:px-6 py-2 lg:px-16">
+    <section className="relative flex min-h-auto w-full items-center overflow-hidden px-2 sm:px-6 py-2 lg:py-10 lg:px-16">
       {/* 🌌 ডেস্কটপ ও মোবাইলের মূল ব্যাকগ্রাউন্ড ভিডিও (সবার নিচে থাকবে) */}
       <video
         autoPlay
@@ -28,7 +28,7 @@ const HeroSection = () => {
           </span>
 
           {/* 📱 মোবাইলে ভিডিও ফ্রেম এবং তার ওপর একদম ওভারলে হিসেবে হেডিং ও টেক্সট */}
-          <div className="relative rounded-2xl overflow-hidden mb-6 lg:hidden border border-cyan-500/20 shadow-2xl aspect-video w-full flex items-center p-6">
+          <div className="relative rounded-2xl overflow-hidden mb-6 lg:hidden border border-cyan-500/20 shadow-2xl aspect-video w-full flex p-6">
             <video
               autoPlay
               loop
@@ -67,12 +67,12 @@ const HeroSection = () => {
             solutions with Grow Tech&apos;s expert engineering.
           </p>
 
-          <div className="flex flex-row gap-2 sm:gap-4 items-center justify-center">
+          <div className="flex flex-row gap-2 sm:gap-4 items-center justify-center lg:justify-start">
             <Button
               href="#expertise"
               variant="primary"
               size="sm"
-              className="flex items-center justify-center gap-1.5 py-2 px-4 text-xs sm:text-sm"
+              className="flex items-center justify-center gap-1.5 py-2 px-4 text-xs sm:text-sm lg:text-base hover:border-cyan-400"
             >
               <span>Explore All Packages</span>
               <ArrowDown size={14} className="animate-bounce" />
@@ -82,7 +82,7 @@ const HeroSection = () => {
               href="/contact"
               variant="secondary"
               size="sm"
-              className="flex items-center justify-center gap-1.5 py-2 px-4 text-xs sm:text-sm hover:border-cyan-400"
+              className="flex items-center justify-center gap-1.5 py-2 px-4 text-xs sm:text-sm hover:border-cyan-400 lg:text-base"
             >
               <MessageSquare size={14} className="text-cyan-400" />
               <span>Custom Quote</span>

@@ -8,6 +8,7 @@ import { gameProjects } from "./data";
 import GameHeader from "./_components/GameHeader";
 import GameCard from "./_components/GameCard";
 import GameTrailerModal from "./_components/GameTrailerModal";
+import PortfolioTabs from "../_components/PortfolioTabs";
 import UniverseFilterBar, {
   FilterTabItem,
   FilterOptionItem,
@@ -135,6 +136,7 @@ function GameUniverseContent() {
   return (
     <div className="w-full min-h-screen text-white px-3 sm:px-6 lg:px-10 py-10 sm:py-16 overflow-hidden">
       <div className="mx-auto max-w-7xl">
+        <PortfolioTabs />
         <GameHeader />
 
         {/* 🎛️ রিইউজেবল ইউনিফাইড ফিল্টার বার */}

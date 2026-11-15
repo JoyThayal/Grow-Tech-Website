@@ -75,6 +75,8 @@ interface MarketingPackage {
   badge?: string;
   popular?: boolean;
   tagline: string;
+  marketPrice: string;
+  discount: string;
   price: string;
   billingCycle: string;
   platforms: string;
@@ -94,20 +96,23 @@ const marketingPackages: MarketingPackage[] = [
     category: "starter",
     tagline:
       "Start building a clean and active social media presence for your shop or brand.",
-    price: "₹2,999",
+    marketPrice: "₹4,999",
+    discount: "20% OFF",
+    price: "₹3,999",
     billingCycle: "/ month",
-    platforms: "1 Platform",
-    postsCount: "8 Posts / mo",
-    reelsCount: "Photo Posts Only",
-    adsCampaigns: "No Paid Ads",
+    platforms: "2 Platform",
+    postsCount: "30 Posts / mo",
+    reelsCount: "Grafic & Video posts",
+    adsCampaigns: "4 Paid Ads",
     features: [
       "Profile setup & bio optimization",
-      "8 custom designed promotional posts",
-      "Clean graphic designs with your logo",
+      "30 custom designed promotional posts",
+      "26 Clean graphic designs with your logo",
+      "4 Promotonal videos with your logo",
       "Simple & catchy caption writing",
       "Hashtag research to reach more people",
       "Scheduled posting at the right time",
-      "Simple monthly progress summary",
+      "Simple weekly progress summary",
     ],
     suitableFor: [
       "Local Shops & Retail Stores",
@@ -127,21 +132,23 @@ const marketingPackages: MarketingPackage[] = [
     popular: true,
     tagline:
       "Regular posts and engaging short videos (Reels) to keep customers interested in your business.",
-    price: "₹5,999",
+    marketPrice: "₹8,999",
+    discount: "30% OFF",
+    price: "₹6,299",
     billingCycle: "/ month",
-    platforms: "2 Platforms",
-    postsCount: "12 Posts / mo",
-    reelsCount: "4 Short Reels",
-    adsCampaigns: "Organic Growth",
+    platforms: "3 Platforms",
+    postsCount: "40 Posts / mo",
+    reelsCount: "Grafic & Video posts",
+    adsCampaigns: "10 Paid Ads",
     features: [
-      "Manage both Facebook & Instagram",
-      "12 creative promotional posts",
-      "4 short video Reels with music & text",
+      "Profile setup & bio optimization",
+      "40 creative promotional posts",
+      "30 graphic designs with your logo",
+      "10 short videos with your logo",
       "Monthly content plan & calendar",
       "Clear captions & call-to-actions",
-      "Profile setup & link updates",
       "Basic customer message monitoring",
-      "Monthly performance report",
+      "Weekly performance report",
     ],
     suitableFor: [
       "Restaurants & Food Joints",
@@ -161,21 +168,23 @@ const marketingPackages: MarketingPackage[] = [
     popular: false,
     tagline:
       "Combine regular posts and Reels with targeted ads to get direct customer calls and inquiries.",
-    price: "₹9,999",
+    marketPrice: "₹17,999",
+    discount: "25% OFF",
+    price: "₹13,499",
     billingCycle: "/ month",
-    platforms: "2 Platforms",
-    postsCount: "12 Posts / mo",
-    reelsCount: "6 Short Reels",
-    adsCampaigns: "2 Paid Ad Campaigns",
+    platforms: "4 Platforms",
+    postsCount: "50 Posts / mo",
+    reelsCount: "Grafic & Video posts",
+    adsCampaigns: "15 Paid Ad Campaigns",
     features: [
-      "Manage Facebook & Instagram pages",
-      "12 promotional poster designs",
-      "6 short video Reels for your products",
+      "Profile setup & bio optimization",
+      "35 promotional poster designs",
+      "15 short videos for your products",
       "Special festival & offer design support",
       "Setup & run 2 targeted local ad campaigns",
       "Target customers near your city or area",
       "Daily ad monitoring & budget adjustments",
-      "Detailed monthly report on leads & views",
+      "Detailed weekly report on leads & views",
     ],
     suitableFor: [
       "New Menu & Special Dish Launches",
@@ -192,37 +201,43 @@ const marketingPackages: MarketingPackage[] = [
 const additionalServices = [
   {
     name: "Single Promotional Poster",
-    price: "₹300 – ₹600",
+    price: "₹75",
     note: "Single social media banner or flyer",
     icon: ImageIcon,
   },
   {
     name: "Short Promotional Reel",
-    price: "₹800 – ₹1,500",
+    price: "₹150",
     note: "Up to 30–60s video with music & captions",
     icon: Film,
   },
   {
     name: "Promotional Video Editing",
-    price: "₹800 – ₹2,000",
+    price: "₹300",
     note: "Raw footage cut, transitions & branding",
     icon: Clapperboard,
   },
   {
     name: "Business Introduction Video",
-    price: "₹2,000 – ₹5,000",
+    price: "₹300",
     note: "Full brand showcase or founder story",
     icon: Camera,
   },
   {
     name: "Additional Social Post",
-    price: "₹250 – ₹400",
+    price: "₹75",
     note: "Extra post with custom caption & tags",
     icon: FileText,
   },
   {
     name: "Extra Ad Campaign Setup",
-    price: "₹1,000 – ₹2,000",
+    price: "₹500",
+    note: "Dedicated audience setup & split test",
+    icon: Sliders,
+  },
+  {
+    name: "Additional Ad Publishing",
+    price: "₹300",
     note: "Dedicated audience setup & split test",
     icon: Sliders,
   },
@@ -361,8 +376,22 @@ export default function DigitalMarketingServicesPage() {
                   {pkg.tagline}
                 </p>
 
-                {/* Price Box */}
                 <div className="p-4 rounded-2xl border border-[#1c2d66]/60 bg-[#121f48]/40 mb-6">
+                  {/* 🏷️ ওপরে আসল দাম কাটা অবস্থায় এবং ডিসকাউন্ট ব্যাজ */}
+                  {pkg.marketPrice && (
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="text-xs sm:text-sm text-slate-400 line-through font-mono">
+                        {pkg.marketPrice}
+                      </span>
+                      {pkg.discount && (
+                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                          {pkg.discount}
+                        </span>
+                      )}
+                    </div>
+                  )}
+
+                  {/* 💰 বর্তমান অফার প্রাইস */}
                   <div className="flex items-baseline gap-1.5">
                     <span className="cabinet text-2xl sm:text-3xl font-extrabold text-amber-300">
                       {pkg.price}
@@ -371,9 +400,6 @@ export default function DigitalMarketingServicesPage() {
                       {pkg.billingCycle}
                     </span>
                   </div>
-                  <p className="text-[11px] text-slate-400 font-mono mt-0.5">
-                    Cancel anytime • Simple monthly billing
-                  </p>
                 </div>
 
                 {/* Monthly Deliverables */}
@@ -479,9 +505,12 @@ export default function DigitalMarketingServicesPage() {
                     </div>
                   </div>
                   <div className="pt-3 mt-3 border-t border-[#1c2d66]/50 flex items-center justify-between">
-                    <span className="cabinet text-sm font-extrabold text-amber-400">
-                      {addon.price}
-                    </span>
+                    <div className="text-[11px] text-slate-400">
+                      Starting at:{" "}
+                      <span className="cabinet text-sm font-extrabold text-amber-400">
+                        {addon.price}
+                      </span>
+                    </div>
                     <button
                       type="button"
                       onClick={() => handleBooking(addon.name)}

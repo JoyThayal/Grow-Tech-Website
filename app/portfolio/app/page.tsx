@@ -8,6 +8,7 @@ import { completedAppProjects } from "./data";
 import AppHeader from "./_components/AppHeader";
 import AppCard from "./_components/AppCard";
 import VideoModal from "./_components/VideoModal";
+import PortfolioTabs from "../_components/PortfolioTabs";
 import UniverseFilterBar, {
   FilterTabItem,
   FilterOptionItem,
@@ -128,6 +129,7 @@ function AppUniverseContent() {
   return (
     <div className="w-full min-h-screen text-white px-3 sm:px-6 lg:px-10 py-10 sm:py-16 overflow-hidden">
       <div className="mx-auto max-w-7xl">
+        <PortfolioTabs />
         {/* 🌟 Top Header */}
         <AppHeader />
 

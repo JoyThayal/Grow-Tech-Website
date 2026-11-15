@@ -13,7 +13,6 @@ export default function Page() {
       {/* <LoginModal /> */}
 
       <HeroSection />
-      <ElasticDivider />
 
       <SolutionsSection />
 

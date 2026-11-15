@@ -4,15 +4,9 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
-import { Layers, Globe, Smartphone, Gamepad2 } from "lucide-react";
+import {  Globe, Smartphone, Gamepad2, Megaphone } from "lucide-react";
 
 const tabs = [
-  {
-    name: "All",
-    fullName: "All Works",
-    href: "/portfolio",
-    icon: Layers,
-  },
   {
     name: "Web",
     fullName: "Web Universe",
@@ -31,6 +25,12 @@ const tabs = [
     href: "/portfolio/game",
     icon: Gamepad2,
   },
+  {
+    name: "Marketing",
+    fullName: "Digital Marketing",
+    href: "/portfolio/marketing",
+    icon: Megaphone,
+  },
 ];
 
 export default function PortfolioTabs() {
@@ -38,8 +38,8 @@ export default function PortfolioTabs() {
 
   return (
     <div className="w-full flex justify-center my-6 px-2 sm:px-4">
-      {/* 🎛️ মোবাইলে গ্রিড ফিট, ডেস্কটপে আনরেস্ট্রিক্টেড এক লাইন */}
-      <div className="grid grid-cols-4 sm:flex sm:items-center sm:justify-center w-full max-w-lg sm:max-w-none sm:w-auto p-1.5 rounded-2xl sm:rounded-full bg-[#0a1128]/80 border border-[#1c2d66] backdrop-blur-2xl shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] gap-1">
+      {/* 🎛️ মোবাইলে ৫ কলাম করে এক লাইনে পাশাপাশি সাজানো */}
+      <div className="grid grid-cols-4 sm:flex sm:items-center sm:justify-center w-full max-w-xl sm:max-w-none sm:w-auto p-1.5 rounded-2xl sm:rounded-full bg-[#0a1128]/80 border border-[#1c2d66] backdrop-blur-2xl shadow-[0_8px_32px_0_rgba(0,0,0,0.37)] gap-1">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive =
@@ -51,7 +51,7 @@ export default function PortfolioTabs() {
             <Link
               key={tab.name}
               href={tab.href}
-              className={`relative z-10 flex items-center justify-center py-2 sm:py-2.5 px-2 sm:px-6 rounded-xl sm:rounded-full text-[11px] sm:text-xs font-semibold transition-colors duration-200 select-none whitespace-nowrap text-center ${
+              className={`relative z-10 flex items-center justify-center py-2 sm:py-2.5 px-1 sm:px-6 rounded-xl sm:rounded-full text-[10px] sm:text-xs font-semibold transition-colors duration-200 select-none whitespace-nowrap text-center ${
                 isActive
                   ? "text-slate-950 font-bold"
                   : "text-slate-400 hover:text-white"
@@ -70,10 +70,12 @@ export default function PortfolioTabs() {
                 />
               )}
 
-              {/* মোবাইলে কলাম (আইকন উপরে, নাম নিচে), ডেস্কটপে স্ট্রিক্ট এক লাইন (রো) */}
+              {/* মোবাইলে কলাম (আইকন উপরে, ছোট নাম নিচে), ডেস্কটপে স্ট্রিক্ট এক লাইন (আইকন + ফুল নাম) */}
               <span className="relative z-10 flex flex-col sm:flex-row items-center gap-1 sm:gap-2 leading-none">
                 <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0 stroke-[2.2]" />
-                <span className="sm:hidden">{tab.name}</span>
+                {/* 📱 শুধু মোবাইলে ছোট নাম দেখাবে */}
+                <span className="text-[9px] sm:hidden">{tab.name}</span>
+                {/* 💻 শুধু ডেস্কটপে ফুল নাম দেখাবে */}
                 <span className="hidden sm:inline-block whitespace-nowrap">
                   {tab.fullName}
                 </span>

@@ -49,17 +49,6 @@ const visionariesData: Visionary[] = [
       instagram: "https://instagram.com",
     },
   },
-  {
-    name: "Biprajit Paul",
-    role: "HARDWARE EXPERT",
-    quote:
-      '"Optimizing computer architecture and system integrity for peak performance."',
-    IconComponent: Wrench,
-    socials: {
-      facebook: "https://facebook.com",
-      instagram: "https://instagram.com",
-    },
-  },
 ];
 
 export default function MeetVisionariesSection(): React.ReactNode {

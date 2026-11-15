@@ -18,7 +18,7 @@ const portfolioData: PortfolioCardProps[] = [
     title: "Web Development",
     leadBy: "JOY THAYAL",
     imageSrc:
-      "https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=800&auto=format&fit=crop",
+      "/images/web-development.png",
     description: (
       <>
         Full-stack web applications and digital platforms built with{" "}
@@ -32,7 +32,7 @@ const portfolioData: PortfolioCardProps[] = [
     title: "App Development",
     leadBy: "AMAN SHAW",
     imageSrc:
-      "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=800&auto=format&fit=crop",
+      "/images/app-development.png",
     description: (
       <>
         High-performance Android and cross-platform apps built for{" "}
@@ -46,7 +46,21 @@ const portfolioData: PortfolioCardProps[] = [
     title: "Game Development",
     leadBy: "BIJOY THAYAL",
     imageSrc:
-      "https://images.unsplash.com/photo-1665041982909-8a86864a1e49?q=80&w=1170&auto=format&fit=crop",
+      "/images/game-development.png",
+    description: (
+      <>
+        Interactive gameplay mechanics and{" "}
+        <span className="text-cyan-400 font-semibold">immersive</span> 3D worlds
+        built for players.
+      </>
+    ),
+    linkHref: "/portfolio/game",
+  },
+  {
+    title: "Digital Marketing",
+    leadBy: "Grow Tech",
+    imageSrc:
+      "/images/digital-marketing.png",
     description: (
       <>
         Interactive gameplay mechanics and{" "}
@@ -60,7 +74,7 @@ const portfolioData: PortfolioCardProps[] = [
 
 export default function PortfolioShowcaseSection(): React.ReactNode {
   return (
-    <section className="w-full text-white px-4 py-16 sm:px-6 lg:px-10 xl:px-12 flex flex-col items-center justify-center overflow-hidden">
+    <section className="w-full text-white px-4 py-16 sm:px-6 flex flex-col items-center justify-center overflow-hidden">
       {/* 🌟 Header Area */}
       <div className="text-center flex flex-col items-center mb-14">
         <span className="golden-tag">OUR WORK SHOWCASE</span>
@@ -74,7 +88,7 @@ export default function PortfolioShowcaseSection(): React.ReactNode {
       </div>
 
       {/* 🚀 3 Portfolio Cards */}
-      <div className="w-full max-w-7xl grid grid-cols-1 md:grid-cols-3 gap-8">
+      <div className="w-full grid grid-cols-1 md:grid-cols-4 gap-8">
         {portfolioData.map((item, index) => (
           <div
             key={index}

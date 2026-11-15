@@ -61,7 +61,6 @@ export default function EditorialShowcaseHero() {
     <section className="relative min-h-auto w-full flex flex-col justify-between overflow-hidden px-2 sm:px-8 lg:px-20 pt-2 lg:pt-8 pb-2 lg:pb-8 bg-[#08101f] text-white">
       {/* 🌌 Blue Ambient Glow & Background Video Layer */}
       <div className="absolute inset-0 z-10 pointer-events-none overflow-hidden">
-
         {/* Desktop Background Video Loop */}
         {showcaseItems.map((item, idx) => (
           <video
@@ -77,7 +76,6 @@ export default function EditorialShowcaseHero() {
             }`}
           />
         ))}
-
       </div>
 
       {/* 📱 2. মোবাইল ভিডিও ব্যানার (যার ওপর হেডিংটা ওভারলে হিসেবে থাকবে) */}
@@ -109,11 +107,11 @@ export default function EditorialShowcaseHero() {
           ))}
 
           {/* 🔥 ভিডিওর ওপর ওভারলে (Overlay) হিসেবে হেডিং */}
-          <div className="absolute inset-0 z-20 flex items-center justify-center p-4 bg-linear-to-t from-[#08101f]/90 via-[#08101f]/40 to-transparent text-center">
+          <div className="absolute z-20 flex items-center justify-center p-4">
             <h1 className="text-xl sm:text-2xl tracking-tight leading-[1.1] uppercase font-bold text-white drop-shadow-lg">
               BUILD A DIGITAL BRAND <br />
               <span className="font-serif italic font-bold text-transparent bg-clip-text bg-linear-to-r from-cyan-300 via-blue-200 to-indigo-300">
-                PEOPLE ACTUALLY TRUST.
+                PEOPLE ACTUALLY <br /> TRUST.
               </span>
             </h1>
           </div>
@@ -149,7 +147,7 @@ export default function EditorialShowcaseHero() {
       </div>
 
       {/* Top Editorial Label */}
-      <div className="relative z-10 flex items-center justify-between border-b border-cyan-500/20 pb-3 sm:pb-4 text-[11px] sm:text-xs font-mono text-cyan-200/70">
+      <div className="relative z-10 items-center justify-between border-b border-cyan-500/20 pb-3 sm:pb-4 text-[11px] sm:text-xs font-mono text-cyan-200/70 hidden md:block">
         <div className="flex items-center gap-2"></div>
         <span className="hidden sm:inline uppercase tracking-widest text-slate-400">
           Kolkata • Scalable Systems Worldwide • Est. 2025
@@ -157,9 +155,9 @@ export default function EditorialShowcaseHero() {
       </div>
 
       {/* Main Grid: বামে কনটেন্ট + ডানে (কার্ড + ট্যাব বোতাম) */}
-      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center py-6 sm:py-8">
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center py-2 md:py-6">
         {/* Left Column: Headlines & CTA */}
-        <div className="lg:col-span-7 space-y-5">
+        <div className="lg:col-span-7 space-y-2 lg:space-y-8">
           <h1 className="text-3xl sm:text-5xl lg:text-[3.8rem] xl:text-[4.2rem] tracking-tight leading-[1.08] uppercase font-light hidden md:block">
             BUILD A DIGITAL BRAND <br />
             <span className="font-serif italic font-normal text-transparent bg-clip-text bg-linear-to-r from-cyan-300 via-blue-200 to-indigo-300">
@@ -167,14 +165,14 @@ export default function EditorialShowcaseHero() {
             </span>
           </h1>
 
-          <p className="max-w-xl text-sm sm:text-base md:text-lg text-slate-300 font-light leading-relaxed">
+          <p className="max-w-xl text-[12px] sm:text-base md:text-lg text-slate-300 font-light leading-relaxed hidden md:block">
             Stop losing potential customers to slow, outdated platforms. We
             build fast modern websites, mobile apps, engaging 3D games, and
             targeted marketing funnels designed to turn clicks into actual
             business revenue.
           </p>
 
-          <div className="flex flex-row items-center gap-2 sm:gap-4 pt-3 w-full sm:w-auto">
+          <div className="flex flex-row items-center gap-2 sm:gap-4 md:pt-6 w-full sm:w-auto">
             <Button
               href="/services#expertise"
               variant="primary"
