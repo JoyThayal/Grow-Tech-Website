@@ -40,11 +40,11 @@ export const completedAppProjects: AppProject[] = [
     videoUrl:
       "https://res.cloudinary.com/inwomltf/video/upload/q_auto,f_auto/v1790686267/task-manager.mp4",
     screenshots: [
-      "https://res.cloudinary.com/inwomltf/image/upload/q_auto,f_auto/v1795788853/1000192626.jpg.jpg",
+      "https://res.cloudinary.com/inwomltf/image/upload/q_auto,f_auto/v1795788803/1000192623.jpg.jpg",
       "https://res.cloudinary.com/inwomltf/image/upload/q_auto,f_auto/v1795788844/1000192624.jpg.jpg",
       "https://res.cloudinary.com/inwomltf/image/upload/q_auto,f_auto/v1795788828/1000192625.jpg.jpg",
+      "https://res.cloudinary.com/inwomltf/image/upload/q_auto,f_auto/v1795788853/1000192626.jpg.jpg",
       "https://res.cloudinary.com/inwomltf/image/upload/q_auto,f_auto/v1795788817/1000192627.jpg.jpg",
-      "https://res.cloudinary.com/inwomltf/image/upload/q_auto,f_auto/v1795788803/1000192623.jpg.jpg",
     ],
     features: [
       "Task Creation & Management",
@@ -113,8 +113,8 @@ export const completedAppProjects: AppProject[] = [
     videoUrl:
       "https://res.cloudinary.com/inwomltf/video/upload/q_auto,f_auto/v1792166887/WhatsApp_Video_2026-10-16_at_9.12.38_PM.mp4",
     screenshots: [
-      "https://res.cloudinary.com/inwomltf/image/upload/q_auto,f_auto/v1795788724/IMG_20261127_192938.jpg.jpg",
       "https://res.cloudinary.com/inwomltf/image/upload/q_auto,f_auto/v1795788690/IMG_20261127_192926.jpg.jpg",
+      "https://res.cloudinary.com/inwomltf/image/upload/q_auto,f_auto/v1795788724/IMG_20261127_192938.jpg.jpg",
       "https://res.cloudinary.com/inwomltf/image/upload/q_auto,f_auto/v1795788732/IMG_20261127_192952.jpg.jpg",
       "https://res.cloudinary.com/inwomltf/image/upload/q_auto,f_auto/v1795788658/IMG_20261127_193029.jpg.jpg",
     ],
@@ -150,10 +150,10 @@ export const completedAppProjects: AppProject[] = [
       "https://res.cloudinary.com/inwomltf/video/upload/q_auto,f_auto/v1795790538/1127_1.mp4",
     screenshots: [
       "https://res.cloudinary.com/inwomltf/image/upload/q_auto,f_auto/v1795790573/Screenshot_2026-11-27-19-47-00-33_406cad2f56d0b2200e6c3e36e8952219.jpg.jpg",
+      "https://res.cloudinary.com/inwomltf/image/upload/q_auto,f_auto/v1795790550/Screenshot_2026-11-27-19-44-03-49_406cad2f56d0b2200e6c3e36e8952219.jpg.jpg",
       "https://res.cloudinary.com/inwomltf/image/upload/q_auto,f_auto/v1795790587/Screenshot_2026-11-27-19-45-09-08_406cad2f56d0b2200e6c3e36e8952219.jpg.jpg",
       "https://res.cloudinary.com/inwomltf/image/upload/q_auto,f_auto/v1795790554/Screenshot_2026-11-27-19-45-52-15_406cad2f56d0b2200e6c3e36e8952219.jpg.jpg",
       "https://res.cloudinary.com/inwomltf/image/upload/q_auto,f_auto/v1795790612/Screenshot_2026-11-27-19-46-36-35_406cad2f56d0b2200e6c3e36e8952219.jpg.jpg",
-      "https://res.cloudinary.com/inwomltf/image/upload/q_auto,f_auto/v1795790550/Screenshot_2026-11-27-19-44-03-49_406cad2f56d0b2200e6c3e36e8952219.jpg.jpg",
     ],
     features: [
       "Google & Email Seller Authentication",
@@ -192,8 +192,8 @@ export const completedAppProjects: AppProject[] = [
       "https://res.cloudinary.com/inwomltf/image/upload/q_auto,f_auto/v1795791577/IMG_20261127_200809.jpg.jpg",
       "https://res.cloudinary.com/inwomltf/image/upload/q_auto,f_auto/v1795791576/IMG_20261127_200826.jpg.jpg",
       "https://res.cloudinary.com/inwomltf/image/upload/q_auto,f_auto/v1795791575/IMG_20261127_200845.jpg.jpg",
-      "https://res.cloudinary.com/inwomltf/image/upload/q_auto,f_auto/v1795791615/IMG_20261127_200916.jpg.jpg",
       "https://res.cloudinary.com/inwomltf/image/upload/q_auto,f_auto/v1795791574/IMG_20261127_200901.jpg.jpg",
+      "https://res.cloudinary.com/inwomltf/image/upload/q_auto,f_auto/v1795791615/IMG_20261127_200916.jpg.jpg",
     ],
     features: [
       "Category-wise Browsing & Instant Product Search",

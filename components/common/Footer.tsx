@@ -1,4 +1,9 @@
+"use client";
+
+import React, { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
+import Image from "next/image";
+import { Download, Copy, Check } from "lucide-react";
 import {
   RiInstagramFill,
   RiYoutubeFill,
@@ -43,35 +48,60 @@ const socialLinks = [
     hover:
       "hover:bg-blue-600 hover:text-white hover:shadow-[0_0_20px_rgba(37,99,235,0.7)]",
   },
-  // {
-  //   name: "X",
-  //   href: "https://x.com",
-  //   icon: RiTwitterXFill,
-  //   hover:
-  //     "hover:bg-black hover:text-white hover:border-slate-700 hover:shadow-[0_0_20px_rgba(255,255,255,0.25)]",
-  // },
 ];
 
 const socialClass =
-  "flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-800/80 bg-[#0d1527] text-slate-300 transition-all duration-300 hover:-translate-y-2 hover:-rotate-6";
+  "flex h-10 w-10 sm:h-11 sm:w-11 items-center justify-center rounded-xl sm:rounded-2xl border border-slate-800/80 bg-[#0d1527] text-slate-300 transition-all duration-300 hover:-translate-y-1.5 sm:hover:-translate-y-2 hover:-rotate-6 active:scale-95";
+
+const emptySubscribe = () => () => {};
+
+// 🖼️ তোমার public ফোল্ডারে রাখা QR ছবির নাম এখানে দাও
+const QR_IMAGE_PATH = "/images/grow-tech-qr.png";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const [copied, setCopied] = useState(false);
+
+  // 🌐 ব্রাউজার থেকে নিরাপদে আসল ওয়েবসাইট URL নেওয়া
+  const siteUrl = useSyncExternalStore(
+    emptySubscribe,
+    () => window.location.origin,
+    () => "https://grow-tech.vercel.app",
+  );
+
+  // 📋 ওয়েবসাইট লিংক কপি করার ফাংশন
+  const handleCopyLink = async () => {
+    try {
+      await navigator.clipboard.writeText(siteUrl);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      const textArea = document.createElement("textarea");
+      textArea.value = siteUrl;
+      document.body.appendChild(textArea);
+      textArea.select();
+      document.execCommand("copy");
+      document.body.removeChild(textArea);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    }
+  };
 
   return (
-    <footer className="w-full border-t border-[#C9A86A4D] bg-[#030712] px-5 pt-16 pb-8 text-white sm:px-6 lg:px-10 xl:px-16">
+    <footer className="w-full border-t border-[#C9A86A4D] bg-[#030712] px-4 pt-12 pb-8 text-white sm:px-6 sm:pt-16 lg:px-10 xl:px-16 overflow-hidden">
       <div className="mx-auto max-w-7xl">
-        <div className="grid grid-cols-1 gap-12 pb-16 md:grid-cols-12">
-          {/* Brand */}
-          <div className="space-y-5 md:col-span-5">
-            <h2 className="cabinet flex items-center text-3xl font-black uppercase tracking-wider">
+        {/* 📱 Mobile: 1 Col | 💻 Tablet (md): 12 Col (Split) | 🖥️ Desktop (lg): 12 Col (4+3+5) */}
+        <div className="grid grid-cols-1 gap-10 pb-12 sm:gap-12 sm:pb-16 md:grid-cols-12">
+          {/* 1️⃣ Brand Section */}
+          <div className="space-y-4 sm:space-y-5 md:col-span-12 lg:col-span-4">
+            <h2 className="cabinet flex items-center text-2xl sm:text-3xl font-black uppercase tracking-wider">
               <span className="text-white">GROW</span>
               <span className="text-cyan-400 drop-shadow-[0_0_12px_rgba(34,211,238,0.8)]">
                 TECH
               </span>
             </h2>
 
-            <p className="garet max-w-sm text-sm leading-relaxed font-light text-slate-400">
+            <p className="garet max-w-md lg:max-w-sm text-xs sm:text-sm leading-relaxed font-light text-slate-400">
               At Grow Tech, we empower businesses with innovative technology
               solutions. From software engineering to hardware services, our
               mission is to help clients grow through cutting-edge digital
@@ -79,18 +109,18 @@ export default function Footer() {
             </p>
           </div>
 
-          {/* Quick Links */}
-          <div className="space-y-5 md:col-span-3">
-            <h3 className="cabinet text-sm font-bold uppercase tracking-[0.15em] text-[#c9a86a]">
+          {/* 2️⃣ Quick Links Section */}
+          <div className="space-y-4 sm:space-y-5 md:col-span-5 lg:col-span-3">
+            <h3 className="cabinet text-xs sm:text-sm font-bold uppercase tracking-[0.15em] text-[#c9a86a]">
               Quick Links
             </h3>
 
-            <ul className="space-y-3">
+            <ul className="grid grid-cols-2 sm:grid-cols-1 gap-x-4 gap-y-2.5 sm:gap-y-3">
               {quickLinks.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="garet inline-block text-sm text-slate-400 transition-all duration-300 hover:translate-x-2 hover:text-cyan-400"
+                    className="garet inline-block text-xs sm:text-sm text-slate-400 transition-all duration-300 hover:translate-x-1.5 sm:hover:translate-x-2 hover:text-cyan-400"
                   >
                     {link.name}
                   </Link>
@@ -99,13 +129,14 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Social */}
-          <div className="space-y-5 md:col-span-4">
-            <h3 className="cabinet text-sm font-bold uppercase tracking-[0.15em] text-[#c9a86a]">
-              Connect With Us
+          {/* 3️⃣ Social & Responsive QR Share Card */}
+          <div className="space-y-4 sm:space-y-5 md:col-span-7 lg:col-span-5">
+            <h3 className="cabinet text-xs sm:text-sm font-bold uppercase tracking-[0.15em] text-[#c9a86a]">
+              Connect & Share
             </h3>
 
-            <div className="flex flex-wrap items-center gap-3.5 pt-1">
+            {/* Social Icons */}
+            <div className="flex flex-wrap items-center gap-3 sm:gap-3.5 pt-0.5">
               {socialLinks.map(({ name, href, icon: Icon, hover }) => (
                 <a
                   key={name}
@@ -115,16 +146,73 @@ export default function Footer() {
                   aria-label={name}
                   className={`${socialClass} ${hover}`}
                 >
-                  <Icon className="h-5 w-5" />
+                  <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                 </a>
               ))}
+            </div>
+
+            {/* 📱 Responsive QR Code + Save & Copy Website Link Card */}
+            <div className="mt-4 flex items-center gap-3.5 sm:gap-4 rounded-2xl border border-slate-800/80 bg-[#0d1527]/90 p-3 sm:p-3.5 w-full max-w-md">
+              {/* সাদা ব্যাকগ্রাউন্ডসহ QR কোড */}
+              <div className="relative h-18 w-18 sm:h-20 sm:w-20 shrink-0 overflow-hidden rounded-xl bg-white p-1.5 shadow-md">
+                <Image
+                  src={QR_IMAGE_PATH}
+                  alt="Grow Tech Website QR Code"
+                  fill
+                  className="object-contain p-1"
+                  sizes="(max-width: 640px) 72px, 80px"
+                />
+              </div>
+
+              <div className="min-w-0 flex-1 space-y-2 sm:space-y-2.5">
+                <div>
+                  <p className="text-xs font-semibold text-slate-200">
+                    Scan or Share Website
+                  </p>
+                  <p className="truncate font-mono text-[10px] sm:text-[11px] text-slate-400 mt-0.5">
+                    {siteUrl.replace(/^https?:\/\//, "")}
+                  </p>
+                </div>
+
+                {/* Action Buttons */}
+                <div className="flex flex-wrap items-center gap-2">
+                  {/* Direct Download QR Button */}
+                  <a
+                    href={QR_IMAGE_PATH}
+                    download="grow-tech-qr-code.png"
+                    className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-1.5 text-[11px] font-semibold text-cyan-300 transition-all hover:bg-cyan-400/20 active:scale-95 cursor-pointer"
+                  >
+                    <Download className="h-3.5 w-3.5 shrink-0" />
+                    <span>Save QR</span>
+                  </a>
+
+                  {/* Copy Link Button */}
+                  <button
+                    type="button"
+                    onClick={handleCopyLink}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1.5 text-[11px] font-semibold text-slate-200 transition-all hover:border-slate-600 hover:bg-slate-800 active:scale-95 cursor-pointer"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
+                        <span className="text-emerald-400">Copied!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5 text-slate-400 shrink-0" />
+                        <span>Copy Link</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </div>
             </div>
           </div>
         </div>
 
-        <div className="my-6 h-px w-full bg-slate-800/80" />
+        <div className="my-5 sm:my-6 h-px w-full bg-slate-800/80" />
 
-        <div className="garet text-center text-sm font-light text-slate-500">
+        <div className="garet text-center text-xs sm:text-sm font-light text-slate-500">
           © {currentYear}{" "}
           <span className="font-semibold text-white">Grow </span>
           <span className="font-semibold text-cyan-400">Tech</span>. All rights

@@ -28,6 +28,7 @@ interface RatingModalProps {
   hasDownloaded?: boolean;
   requireVisit?: boolean;
   hasVisited?: boolean;
+  hideSummary?: boolean; // 👈 নতুন অপশনাল প্রপ
   onDownloadClick?: () => void;
   onVisitClick?: () => void;
   onLoginClick?: () => void;
@@ -37,7 +38,6 @@ interface RatingModalProps {
 export default function RatingModal(props: RatingModalProps) {
   if (!props.isOpen) return null;
 
-  // 🔍 চেক করা হচ্ছে বর্তমান ইউজার অলরেডি রিভিউ দিয়েছে কি না
   const hasUserRated = Boolean(
     props.currentUserId &&
     props.reviews.some((r) => r.userId === props.currentUserId),
@@ -77,12 +77,14 @@ export default function RatingModal(props: RatingModalProps) {
           </h3>
         </div>
 
-        {/* ১. রেটিং সামারি */}
-        <RatingSummary
-          averageRating={props.averageRating}
-          totalReviews={props.totalReviews}
-          reviews={props.reviews}
-        />
+        {/* ১. রেটিং সামারি (শুধু তখনই দেখাবে যখন hideSummary true থাকবে না) */}
+        {!props.hideSummary && (
+          <RatingSummary
+            averageRating={props.averageRating}
+            totalReviews={props.totalReviews}
+            reviews={props.reviews}
+          />
+        )}
 
         {/* ২. রেটিং ইনপুট ফর্ম (লক সিস্টেম সহ) */}
         <RatingForm
@@ -104,7 +106,7 @@ export default function RatingModal(props: RatingModalProps) {
           }}
         />
 
-        {/* ৩. শুধু পড়ার উপযোগী ক্লিন রিভিউ লিস্ট */}
+        {/* ৩. শুধু পড়ার উপযোগী ক্লিন রিভিউ লিস্ট */}
         <ReviewList reviews={props.reviews} />
       </div>
     </div>

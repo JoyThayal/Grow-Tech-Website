@@ -1,6 +1,6 @@
 "use client";
 
-import React, { use, useState, useEffect } from "react";
+import React, { use, useState, useEffect, useMemo } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -15,12 +15,12 @@ import {
   ChevronLeft,
   X,
   Maximize2,
+  MessageSquarePlus,
 } from "lucide-react";
 import { completedAppProjects } from "../data";
 import VideoModal from "../_components/VideoModal";
 import RatingModal from "@/components/hooks/rating/RatingModal";
 import { useProjectReviews } from "@/components/hooks/useProjectReviews";
-import ProjectRatingTrigger from "@/components/hooks/rating/ProjectRatingTrigger";
 import { useApkSize } from "@/components/hooks/useApkSize";
 
 export default function AppDetailsPage({
@@ -67,6 +67,25 @@ export default function AppDetailsPage({
   const hasUserRated = Boolean(
     user?.id && reviewsList.some((r) => r.userId === user.id),
   );
+
+  // 📊 Play Store-এর মতো 5★ থেকে 1★ রেটিং ব্রেকডাউন ক্যালকুলেশন
+  const ratingBreakdown = useMemo(() => {
+    const counts = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 } as Record<number, number>;
+    reviewsList.forEach((r) => {
+      const star = Math.round(r.rating);
+      if (star >= 1 && star <= 5) {
+        counts[star] = (counts[star] || 0) + 1;
+      }
+    });
+    return [5, 4, 3, 2, 1].map((star) => ({
+      star,
+      count: counts[star],
+      percentage: totalReviews > 0 ? (counts[star] / totalReviews) * 100 : 0,
+    }));
+  }, [reviewsList, totalReviews]);
+
+  const displayRating = averageRating > 0 ? averageRating.toFixed(1) : "5.0";
+  const numericRating = averageRating > 0 ? averageRating : 5;
 
   // লগইন শেষে ফিরে আসলে সরাসরি APK ডাউনলোড
   useEffect(() => {
@@ -173,9 +192,7 @@ export default function AppDetailsPage({
               <div className="hidden sm:flex items-center gap-5 pt-1 text-xs sm:text-sm text-slate-400">
                 <div className="flex flex-col">
                   <div className="flex items-center gap-1 text-slate-100 font-bold">
-                    <span>
-                      {averageRating > 0 ? averageRating.toFixed(1) : "5.0"}
-                    </span>
+                    <span>{displayRating}</span>
                     <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
                   </div>
                   <span className="text-[11px] text-slate-500">
@@ -212,9 +229,7 @@ export default function AppDetailsPage({
           <div className="grid grid-cols-3 sm:hidden py-3 px-2 rounded-2xl bg-white/3 border border-white/6 text-center">
             <div className="flex flex-col items-center justify-center border-r border-white/10">
               <div className="flex items-center gap-1 text-xs font-bold text-slate-100">
-                <span>
-                  {averageRating > 0 ? averageRating.toFixed(1) : "5.0"}
-                </span>
+                <span>{displayRating}</span>
                 <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
               </div>
               <span className="text-[10px] text-slate-500 mt-0.5">
@@ -360,25 +375,125 @@ export default function AppDetailsPage({
               </ul>
             </div>
 
-            {/* Ratings & Reviews */}
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-              <div>
-                <h2 className="cabinet text-base sm:text-xl font-bold text-white">
-                  Ratings & reviews
-                </h2>
-                <p className="text-xs sm:text-sm text-slate-400 mt-1">
-                  Verified feedback from users who tested the build
-                </p>
+            {/* ⭐ Compact Play Store Style Ratings & Reviews Section */}
+            <div className="space-y-4">
+              {/* Header + Compact Rate Button */}
+              <div className="flex items-center justify-between gap-3">
+                <div>
+                  <h2 className="cabinet text-base sm:text-lg font-bold text-white">
+                    Ratings & reviews
+                  </h2>
+                  <p className="text-[11px] sm:text-xs text-slate-400 mt-0.5">
+                    Verified feedback from people who tested the build
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setIsModalOpen(true)}
+                  className="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full bg-cyan-400/10 hover:bg-cyan-400/20 border border-cyan-400/30 text-cyan-300 text-xs font-semibold transition-all cursor-pointer active:scale-95 shrink-0"
+                >
+                  <MessageSquarePlus className="w-3.5 h-3.5" />
+                  <span>{hasUserRated ? "Your Review" : "Rate app"}</span>
+                </button>
               </div>
 
-              <div className="self-start sm:self-auto">
-                <ProjectRatingTrigger
-                  totalReviews={totalReviews}
-                  averageRating={averageRating}
-                  hasUserRated={hasUserRated}
-                  onOpenModal={() => setIsModalOpen(true)}
-                />
+              {/* 📊 Compact Side-by-Side Score + 5-1 Progress Bars (Mobile & Desktop) */}
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-white/[0.025] border border-white/8 grid grid-cols-12 gap-3 sm:gap-5 items-center">
+                {/* বামপাশে কম্প্যাক্ট বড় স্কোর */}
+                <div className="col-span-4 sm:col-span-3 flex flex-col items-center justify-center border-r border-white/8 pr-2.5 sm:pr-4">
+                  <span className="cabinet text-3xl sm:text-4xl font-bold text-white leading-none">
+                    {displayRating}
+                  </span>
+
+                  <div className="flex items-center gap-0.5 mt-1.5">
+                    {[1, 2, 3, 4, 5].map((star) => (
+                      <Star
+                        key={star}
+                        className={`w-2.5 h-2.5 sm:w-3 sm:h-3 ${
+                          star <= Math.round(numericRating)
+                            ? "fill-amber-400 text-amber-400"
+                            : "text-slate-600"
+                        }`}
+                      />
+                    ))}
+                  </div>
+
+                  <span className="text-[10px] sm:text-[11px] text-slate-400 mt-1">
+                    {totalReviews} {totalReviews === 1 ? "review" : "reviews"}
+                  </span>
+                </div>
+
+                {/* ডানপাশে চিকন ৫ থেকে ১ স্টারের প্রগ্রেস বার */}
+                <div className="col-span-8 sm:col-span-9 space-y-1 sm:space-y-1.5">
+                  {ratingBreakdown.map(({ star, count, percentage }) => (
+                    <div
+                      key={star}
+                      className="flex items-center gap-2 sm:gap-2.5 text-[11px]"
+                    >
+                      <div className="flex items-center gap-0.5 w-6 shrink-0 text-slate-300 font-medium">
+                        <span>{star}</span>
+                        <Star className="w-2.5 h-2.5 fill-amber-400 text-amber-400" />
+                      </div>
+
+                      <div className="flex-1 h-1.5 rounded-full bg-white/8 overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-amber-400 transition-all duration-500"
+                          style={{ width: `${percentage}%` }}
+                        />
+                      </div>
+
+                      <span className="w-4 text-right text-[10px] text-slate-400 font-mono">
+                        {count}
+                      </span>
+                    </div>
+                  ))}
+                </div>
               </div>
+
+              {/* 💬 সাম্প্রতিক ২টি রিভিউ প্রিভিউ (Compact) */}
+              {reviewsList.length > 0 && (
+                <div className="space-y-2.5">
+                  {reviewsList.slice(0, 2).map((review, index) => (
+                    <div
+                      key={review.id || index}
+                      className="p-3 sm:p-3.5 rounded-xl bg-white/[0.02] border border-white/6 space-y-1.5"
+                    >
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="flex items-center gap-2">
+                          <div className="w-6 h-6 rounded-full bg-cyan-500/20 border border-cyan-400/30 flex items-center justify-center text-[11px] font-bold text-cyan-300">
+                            {(review.userName || "U").charAt(0).toUpperCase()}
+                          </div>
+                          <span className="text-xs font-semibold text-slate-200">
+                            {review.userName || "Verified Tester"}
+                          </span>
+                        </div>
+
+                        <div className="flex items-center gap-1 px-1.5 py-0.5 rounded-full bg-amber-400/10 border border-amber-400/20 text-amber-300 text-[11px] font-bold">
+                          <Star className="w-2.5 h-2.5 fill-amber-400 text-amber-400" />
+                          <span>{review.rating}</span>
+                        </div>
+                      </div>
+
+                      {review.comment && (
+                        <p className="text-xs text-slate-300 leading-relaxed">
+                          {review.comment}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+
+                  {reviewsList.length > 2 && (
+                    <button
+                      type="button"
+                      onClick={() => setIsModalOpen(true)}
+                      className="text-xs font-semibold text-cyan-400 hover:text-cyan-300 transition-colors cursor-pointer pt-0.5"
+                    >
+                      See all {totalReviews} reviews →
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
           </div>
 
@@ -397,22 +512,6 @@ export default function AppDetailsPage({
                     {totalDownloads}
                   </dd>
                 </div>
-
-                <div className="flex justify-between gap-4">
-                  <dt className="text-slate-500">Architecture Tier</dt>
-                  <dd className="text-slate-200 font-medium text-right">
-                    {project.packageName || "Custom"}
-                  </dd>
-                </div>
-
-                {project.packagePrice && (
-                  <div className="flex justify-between gap-4">
-                    <dt className="text-slate-500">Build Range</dt>
-                    <dd className="text-slate-200 font-medium text-right">
-                      {project.packagePrice}
-                    </dd>
-                  </div>
-                )}
 
                 <div className="flex justify-between gap-4">
                   <dt className="text-slate-500">Platform</dt>
@@ -559,6 +658,7 @@ export default function AppDetailsPage({
           currentUserId={user?.id}
           requireDownload={true}
           hasDownloaded={hasDownloaded}
+          hideSummary={true}
           onDownloadClick={handleDownload}
           onLoginClick={onRatingLoginClick}
           onSubmitRating={handleSubmitRating}

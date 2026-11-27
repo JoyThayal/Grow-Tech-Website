@@ -96,6 +96,19 @@ export const webProjectsData: WebProject[] = [
   },
   {
     id: "07",
+    title: "SutraNet — Smart CV & Biodata Builder",
+    description:
+      "Modern, customizable resume and marriage biodata generator featuring live preview, clean templates, and instant print/PDF export.",
+    imageSrc:
+      "https://res.cloudinary.com/inwomltf/image/upload/q_auto,f_auto/v1795794882/99a14a27-3ef0-4874-a7af-1a54fdeab8a3.png",
+    techStack: ["NEXT.JS", "TYPESCRIPT", "TAILWIND CSS", "SUPABASE"],
+    liveUrl: "https://sutra-net.vercel.app/",
+    source: "own",
+    packageId: "dynamic-portal",
+    packageName: "Dynamic Portal",
+  },
+  {
+    id: "08",
     title: "Grow Tech Computer Services",
     description:
       "Comprehensive hardware, software diagnostic, and repair service platform with direct client inquiry.",

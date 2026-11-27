@@ -38,17 +38,17 @@ const APP_PACKAGE_OPTIONS: readonly FilterOptionItem[] = [
   {
     id: "basic-app",
     label: "Basic App / MVP",
-    desc: "Offline-first Flutter apps, personal utilities & catalogs (₹8k–₹15k)",
+    desc: "Offline-first Flutter apps, personal utilities & catalogs",
   },
   {
     id: "business-app",
     label: "Business & Cloud",
-    desc: "Auth, cloud databases, booking & order workflows (₹15k–₹30k)",
+    desc: "Auth, cloud databases, booking & order workflows",
   },
   {
     id: "advanced-app",
     label: "Advanced Platform",
-    desc: "Multi-role, REST API, notifications & admin dashboards (₹30k–₹60k+)",
+    desc: "Multi-role, REST API, notifications & admin dashboards",
   },
 ] as const;
 
