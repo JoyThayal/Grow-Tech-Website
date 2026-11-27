@@ -19,13 +19,13 @@ export function useProjectReviews(
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [hasDownloaded, setHasDownloaded] = useState(false);
+  const [totalDownloads, setTotalDownloads] = useState<number>(0); // 👈 নতুন স্টেট: মোট ডাউনলোড সংখ্যা
   const [reviewsList, setReviewsList] =
     useState<RatingReview[]>(initialReviews);
 
   // ১. URL প্যারাম থেকে অটো-ওপেন চেক (?rate=slug)
   useEffect(() => {
     if (searchParams.get("rate") === projectSlug) {
-      // ⚡ স্টেট আপডেটটি ব্রাউজারের পরবর্তী টিক-এ ডিফার করা হলো যাতে ক্যাসকেডিং রেন্ডার না হয়
       const timer = setTimeout(() => {
         setIsModalOpen(true);
 
@@ -38,9 +38,19 @@ export function useProjectReviews(
     }
   }, [searchParams, projectSlug]);
 
-  // ২. ইউজার, ডাউনলোড স্ট্যাটাস ও রিভিউ ফেচ
+  // ২. ইউজার, ডাউনলোড স্ট্যাটাস, মোট ডাউনলোড কাউন্ট ও রিভিউ ফেচ
   useEffect(() => {
     const checkState = async () => {
+      // 📊 Supabase থেকে এই অ্যাপের মোট ডাউনলোড কাউন্ট আনা হচ্ছে
+      const { count, error: countError } = await supabase
+        .from("user_downloads")
+        .select("*", { count: "exact", head: true })
+        .eq("project_slug", projectSlug);
+
+      if (!countError && count !== null) {
+        setTotalDownloads(count);
+      }
+
       const {
         data: { session },
       } = await supabase.auth.getSession();
@@ -110,15 +120,19 @@ export function useProjectReviews(
       ? reviewsList.reduce((acc, curr) => acc + curr.rating, 0) / totalReviews
       : 0;
 
-  // ৩. ডাউনলোড হ্যান্ডলার
+  // ৩. ডাউনলোড হ্যান্ডলার (প্রথমবার ডাউনলোড করলে রিয়েল কাউন্ট +1 হবে)
   const handleDownload = useCallback(async () => {
     if (user) {
-      await supabase
+      const { error } = await supabase
         .from("user_downloads")
         .upsert(
           { user_id: user.id, project_slug: projectSlug },
           { onConflict: "user_id,project_slug" },
         );
+
+      if (!error && !hasDownloaded) {
+        setTotalDownloads((prev) => prev + 1); // 👈 সাথে সাথে স্ক্রিনে সংখ্যা বাড়বে
+      }
       setHasDownloaded(true);
     }
 
@@ -130,7 +144,7 @@ export function useProjectReviews(
       link.click();
       document.body.removeChild(link);
     }
-  }, [user, projectSlug, fileUrl]);
+  }, [user, projectSlug, fileUrl, hasDownloaded]);
 
   // ৪. লগইন রিডাইরেক্ট
   const handleLoginRedirect = useCallback(() => {
@@ -220,6 +234,7 @@ export function useProjectReviews(
     setIsModalOpen,
     user,
     hasDownloaded,
+    totalDownloads, // 👈 রিটার্ন করা হলো
     reviewsList,
     totalReviews,
     averageRating,

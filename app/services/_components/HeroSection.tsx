@@ -62,7 +62,7 @@ const HeroSection = () => {
             </span>
           </h1>
 
-          <p className="garet mb-6 sm:mb-8 max-w-xl text-sm sm:text-base leading-relaxed text-slate-300 sm:text-lg">
+          <p className="garet mb-6 sm:mb-8 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-lg">
             Transforming complex challenges into high-performance digital
             solutions with Grow Tech&apos;s expert engineering.
           </p>
@@ -92,8 +92,8 @@ const HeroSection = () => {
 
         {/* Right Content */}
         <div className="justify-center lg:col-span-5 lg:justify-end mt-4 lg:mt-0 hidden md:block">
-          <div className="w-full max-w-md rounded-3xl border border-[#c9a86a33] bg-[#0c1533]/80 p-6 sm:p-8 backdrop-blur-xl sm:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.35)]">
-            <p className="garet text-xs sm:text-sm leading-6 sm:leading-7 text-slate-200 sm:text-base">
+          <div className="w-full max-w-md rounded-3xl border border-[#c9a86a33] bg-[#0c1533]/80 p-6 sm:p-8 backdrop-blur-xl shadow-[0_20px_60px_rgba(0,0,0,0.35)]">
+            <p className="garet text-xs sm:text-sm leading-6 sm:leading-7 text-slate-200">
               At <span className="font-semibold text-[#c9a86a]">Grow Tech</span>
               , we don&apos;t just build software—we engineer excellence. Our
               team delivers bespoke Websites, Mobile Applications, and Immersive

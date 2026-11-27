@@ -58,7 +58,7 @@ export default function EditorialShowcaseHero() {
   }, [isPaused]);
 
   return (
-    <section className="relative min-h-auto w-full flex flex-col justify-between overflow-hidden px-2 sm:px-8 lg:px-20 pt-2 lg:pt-8 pb-2 lg:pb-8 bg-[#08101f] text-white">
+    <section className="relative lg:min-h-[85vh] sm:min-h-auto w-full flex flex-col justify-between overflow-hidden px-2 sm:px-8 lg:px-20 pt-2 lg:pt-8 pb-2 lg:pb-8 bg-[#08101f] text-white">
       {/* 🌌 Blue Ambient Glow & Background Video Layer */}
       <div className="absolute inset-0 z-10 pointer-events-none overflow-hidden">
         {/* Desktop Background Video Loop */}

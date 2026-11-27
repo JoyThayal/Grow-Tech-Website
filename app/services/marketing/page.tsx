@@ -29,7 +29,7 @@ import { supabase } from "@/lib/supabase/client";
 import UniverseFilterBar, {
   FilterTabItem,
   FilterOptionItem,
-} from "@/components/ui/UniverseFilterBar"; // তোমার পাথ অনুযায়ী সেট করে নিও
+} from "@/components/ui/UniverseFilterBar"; // তোমার পাথ অনুযায়ী সেট করে নিও
 
 // ১. ওপরের মেইন সার্ভিস ট্যাবগুলোর লিস্ট
 const serviceTabs: FilterTabItem[] = [
@@ -44,7 +44,7 @@ const serviceTabs: FilterTabItem[] = [
   },
 ];
 
-// ২. মার্কেটিং পেজের সাব-ফিল্টার অপশনগুলো
+// ২. মার্কেটিং পেজের সাব-ফিল্টার অপশনগুলো (কার্ডের আসল দামের সাথে মিলিয়ে ঠিক করা হয়েছে)
 const marketingFilterOptions: FilterOptionItem[] = [
   {
     id: "all",
@@ -53,17 +53,17 @@ const marketingFilterOptions: FilterOptionItem[] = [
   },
   {
     id: "starter",
-    label: "Starter (₹2,999)",
+    label: "Starter (₹3,999)",
     desc: "Build a clean social media presence",
   },
   {
     id: "growth",
-    label: "Growth + Reels (₹5,999)",
+    label: "Growth + Reels (₹6,299)",
     desc: "Regular posts & engaging short videos",
   },
   {
     id: "promotion",
-    label: "Promotion + Ads (₹9,999)",
+    label: "Promotion + Ads (₹13,499)",
     desc: "Combine content with targeted local ads",
   },
 ];
@@ -100,15 +100,15 @@ const marketingPackages: MarketingPackage[] = [
     discount: "20% OFF",
     price: "₹3,999",
     billingCycle: "/ month",
-    platforms: "2 Platform",
+    platforms: "2 Platforms",
     postsCount: "30 Posts / mo",
-    reelsCount: "Grafic & Video posts",
+    reelsCount: "Graphic & Video posts",
     adsCampaigns: "4 Paid Ads",
     features: [
       "Profile setup & bio optimization",
-      "30 custom designed promotional posts",
+      "30 custom designed Promotional posts",
       "26 Clean graphic designs with your logo",
-      "4 Promotonal videos with your logo",
+      "4 Promotional videos with your logo",
       "Simple & catchy caption writing",
       "Hashtag research to reach more people",
       "Scheduled posting at the right time",
@@ -138,11 +138,11 @@ const marketingPackages: MarketingPackage[] = [
     billingCycle: "/ month",
     platforms: "3 Platforms",
     postsCount: "40 Posts / mo",
-    reelsCount: "Grafic & Video posts",
+    reelsCount: "Graphic & Video posts",
     adsCampaigns: "10 Paid Ads",
     features: [
       "Profile setup & bio optimization",
-      "40 creative promotional posts",
+      "40 creative Promotional posts",
       "30 graphic designs with your logo",
       "10 short videos with your logo",
       "Monthly content plan & calendar",
@@ -174,11 +174,11 @@ const marketingPackages: MarketingPackage[] = [
     billingCycle: "/ month",
     platforms: "4 Platforms",
     postsCount: "50 Posts / mo",
-    reelsCount: "Grafic & Video posts",
-    adsCampaigns: "15 Paid Ad Campaigns",
+    reelsCount: "Graphic & Video posts",
+    adsCampaigns: "2 Targeted Campaigns",
     features: [
       "Profile setup & bio optimization",
-      "35 promotional poster designs",
+      "35 Promotional poster designs",
       "15 short videos for your products",
       "Special festival & offer design support",
       "Setup & run 2 targeted local ad campaigns",
@@ -238,7 +238,7 @@ const additionalServices = [
   {
     name: "Additional Ad Publishing",
     price: "₹300",
-    note: "Dedicated audience setup & split test",
+    note: "Publishing and managing extra ad sets",
     icon: Sliders,
   },
 ];
@@ -276,7 +276,7 @@ export default function DigitalMarketingServicesPage() {
 
   return (
     <main className="min-h-screen bg-[#0a1128] text-white py-12 lg:py-20 px-4 sm:px-6 lg:px-12 relative overflow-hidden">
-      {/* 🎛️ প্রিমিয়াম ইউনিভার্স ফিল্টার বার */}
+      {/* 🎛️ প্রিমিয়াম ইউনিভার্স ফিল্টার বার */}
       <div className="max-w-4xl mx-auto mb-12">
         <UniverseFilterBar
           tabs={serviceTabs}
@@ -377,7 +377,7 @@ export default function DigitalMarketingServicesPage() {
                 </p>
 
                 <div className="p-4 rounded-2xl border border-[#1c2d66]/60 bg-[#121f48]/40 mb-6">
-                  {/* 🏷️ ওপরে আসল দাম কাটা অবস্থায় এবং ডিসকাউন্ট ব্যাজ */}
+                  {/* 🏷️ ওপরে আসল দাম কাটা অবস্থায় এবং ডিসকাউন্ট ব্যাজ */}
                   {pkg.marketPrice && (
                     <div className="flex items-center gap-2 mb-1">
                       <span className="text-xs sm:text-sm text-slate-400 line-through font-mono">
@@ -599,14 +599,14 @@ export default function DigitalMarketingServicesPage() {
                 (Facebook/Instagram) using your own payment method.
               </p>
 
-              {/* লাইভ উদাহরণ বক্স */}
+              {/* লাইভ উদাহরণ বক্স (প্যাকেজ কার্ডের ₹13,499 দামের সাথে মিলিয়ে আপডেট করা হয়েছে) */}
               <div className="p-3.5 rounded-xl bg-[#0a1128] border border-[#1c2d66] text-xs font-mono space-y-1.5 max-w-md">
                 <p className="text-[11px] text-amber-300 font-bold uppercase tracking-wider">
                   Example for &ldquo;Digital Promotion&rdquo; Package:
                 </p>
                 <div className="flex justify-between text-slate-300 pt-1">
                   <span>Grow Tech Service Charge:</span>
-                  <span className="text-white font-bold">₹9,999</span>
+                  <span className="text-white font-bold">₹13,499</span>
                 </div>
                 <div className="flex justify-between text-slate-300">
                   <span>Meta Ad Budget (Direct to Meta):</span>
@@ -614,7 +614,7 @@ export default function DigitalMarketingServicesPage() {
                 </div>
                 <div className="border-t border-[#1c2d66] pt-1.5 flex justify-between text-amber-400 font-bold">
                   <span>Total Estimated Monthly Spend:</span>
-                  <span>₹12,999</span>
+                  <span>₹16,499</span>
                 </div>
               </div>
 

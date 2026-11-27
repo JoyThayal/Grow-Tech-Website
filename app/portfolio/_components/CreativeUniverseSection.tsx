@@ -2,8 +2,8 @@
 
 import React from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
-import Button from "@/components/ui/Button";
 
 interface PortfolioCardProps {
   title: string;
@@ -17,8 +17,7 @@ const portfolioData: PortfolioCardProps[] = [
   {
     title: "Web Development",
     leadBy: "JOY THAYAL",
-    imageSrc:
-      "/images/web-development.png",
+    imageSrc: "/images/web-development.png",
     description: (
       <>
         Full-stack web applications and digital platforms built with{" "}
@@ -31,8 +30,7 @@ const portfolioData: PortfolioCardProps[] = [
   {
     title: "App Development",
     leadBy: "AMAN SHAW",
-    imageSrc:
-      "/images/app-development.png",
+    imageSrc: "/images/app-development.png",
     description: (
       <>
         High-performance Android and cross-platform apps built for{" "}
@@ -45,8 +43,7 @@ const portfolioData: PortfolioCardProps[] = [
   {
     title: "Game Development",
     leadBy: "BIJOY THAYAL",
-    imageSrc:
-      "/images/game-development.png",
+    imageSrc: "/images/game-development.png",
     description: (
       <>
         Interactive gameplay mechanics and{" "}
@@ -58,17 +55,16 @@ const portfolioData: PortfolioCardProps[] = [
   },
   {
     title: "Digital Marketing",
-    leadBy: "Grow Tech",
-    imageSrc:
-      "/images/digital-marketing.png",
+    leadBy: "GROW TECH",
+    imageSrc: "/images/digital-marketing.png",
     description: (
       <>
-        Interactive gameplay mechanics and{" "}
-        <span className="text-cyan-400 font-semibold">immersive</span> 3D worlds
-        built for players.
+        Targeted ad campaigns, engaging reels, and brand creatives built for{" "}
+        <span className="text-cyan-400 font-semibold">real customer</span>{" "}
+        growth.
       </>
     ),
-    linkHref: "/portfolio/game",
+    linkHref: "/portfolio/marketing", // 👈 /portfolio/game বদলে marketing করা হলো
   },
 ];
 
@@ -87,12 +83,13 @@ export default function PortfolioShowcaseSection(): React.ReactNode {
         <div className="w-12 h-0.5 bg-[#c9a86a] mt-6 rounded-full" />
       </div>
 
-      {/* 🚀 3 Portfolio Cards */}
-      <div className="w-full grid grid-cols-1 md:grid-cols-4 gap-8">
+      {/* 🚀 4 Portfolio Cards (পুরো কার্ড ক্লিকেবল ও স্মুথ হোভার ইফেক্টসহ) */}
+      <div className="w-full grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
         {portfolioData.map((item, index) => (
-          <div
+          <Link
             key={index}
-            className="rounded-3xl bg-[#ffffff08] border border-[#ffffff14] p-6 flex flex-col transition-all duration-300 hover:border-cyan-500/40 hover:shadow-[0_0_30px_rgba(0,229,255,0.12)] group"
+            href={item.linkHref}
+            className="rounded-3xl bg-[#ffffff08] border border-[#ffffff14] p-6 flex flex-col transition-all duration-300 hover:-translate-y-1.5 hover:border-cyan-500/40 hover:bg-[#ffffff0c] hover:shadow-[0_12px_35px_rgba(0,229,255,0.14)] active:scale-[0.98] group cursor-pointer"
           >
             {/* Card Image Container */}
             <div className="relative w-full h-52 rounded-2xl overflow-hidden mb-6 bg-slate-900">
@@ -105,7 +102,7 @@ export default function PortfolioShowcaseSection(): React.ReactNode {
             </div>
 
             {/* Title & Lead Tag */}
-            <h3 className="cabinet text-2xl font-bold text-white mb-1">
+            <h3 className="cabinet text-2xl font-bold text-white mb-1 group-hover:text-cyan-300 transition-colors">
               {item.title}
             </h3>
 
@@ -118,10 +115,12 @@ export default function PortfolioShowcaseSection(): React.ReactNode {
               {item.description}
             </p>
 
-            <Button href={item.linkHref} variant="secondary" className="">
-              View Projects <ArrowRight className="w-4 h-4 ml-1" />
-            </Button>
-          </div>
+            {/* Interactive Action Pill (পুরো কার্ডে হোভার করলেই অ্যানিমেট হবে) */}
+            <div className="w-full py-3 px-5 rounded-xl bg-white/6 border border-white/10 group-hover:bg-cyan-400 group-hover:border-cyan-400 text-white group-hover:text-slate-950 font-bold text-xs tracking-wide flex items-center justify-center gap-2 transition-all duration-300">
+              <span>View Projects</span>
+              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </div>
+          </Link>
         ))}
       </div>
     </section>
