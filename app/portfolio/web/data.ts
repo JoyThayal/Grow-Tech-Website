@@ -13,6 +13,7 @@ export interface WebProject {
     | "dynamic-portal"
     | "redesign-upgrade";
   packageName: string;
+  category: "business-site" | "web-tool"; // ✅ নতুন ক্যাটাগরি ফিল্ড
 }
 
 export const webProjectsData: WebProject[] = [
@@ -28,6 +29,7 @@ export const webProjectsData: WebProject[] = [
     source: "demo",
     packageId: "single-page",
     packageName: "Single Page",
+    category: "business-site",
   },
   {
     id: "02",
@@ -41,6 +43,7 @@ export const webProjectsData: WebProject[] = [
     source: "demo",
     packageId: "single-page",
     packageName: "Single Page",
+    category: "business-site",
   },
   {
     id: "03",
@@ -54,6 +57,7 @@ export const webProjectsData: WebProject[] = [
     source: "demo",
     packageId: "single-page",
     packageName: "Single Page",
+    category: "business-site",
   },
   {
     id: "04",
@@ -67,6 +71,7 @@ export const webProjectsData: WebProject[] = [
     source: "demo",
     packageId: "single-page",
     packageName: "Single Page",
+    category: "business-site",
   },
   {
     id: "05",
@@ -80,6 +85,7 @@ export const webProjectsData: WebProject[] = [
     source: "demo",
     packageId: "multi-page",
     packageName: "Multi Page",
+    category: "business-site",
   },
   {
     id: "06",
@@ -93,6 +99,7 @@ export const webProjectsData: WebProject[] = [
     source: "demo",
     packageId: "single-page",
     packageName: "Single Page",
+    category: "business-site",
   },
   {
     id: "07",
@@ -106,6 +113,7 @@ export const webProjectsData: WebProject[] = [
     source: "own",
     packageId: "dynamic-portal",
     packageName: "Dynamic Portal",
+    category: "web-tool",
   },
   {
     id: "08",
@@ -120,5 +128,6 @@ export const webProjectsData: WebProject[] = [
     source: "own",
     packageId: "dynamic-portal",
     packageName: "Dynamic Portal",
+    category: "business-site",
   },
 ];

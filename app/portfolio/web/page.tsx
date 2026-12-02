@@ -9,22 +9,32 @@ import PortfolioTabs from "../_components/PortfolioTabs";
 import UniverseFilterBar, {
   FilterTabItem,
   FilterOptionItem,
-} from "@/components/ui/UniverseFilterBar"; // তোমার পাথ অনুযায়ী ইমপোর্ট করো
+} from "@/components/ui/UniverseFilterBar";
 import { webProjectsData } from "./data";
 
-// 🏷️ ১. ওয়েব পেজের ৩টি সোর্স ট্যাব
+// 🏷️ ১. ওয়েব পেজের ৩টি সোর্স ট্যাব
 const WEB_TABS: readonly FilterTabItem<"all" | "own" | "client">[] = [
   { id: "all", label: "All", fullLabel: "All Works", icon: Layers },
   { id: "own", label: "Grow Tech", fullLabel: "Grow Tech", icon: Sparkles },
   { id: "client", label: "Client", fullLabel: "Client Works", icon: Briefcase },
 ] as const;
 
-// 📦 ২. প্যাকেজ ফিল্টারের অপশনসমূহ
+// 📦 ২. প্যাকেজ ও ক্যাটাগরি ফিল্টারের অপশনসমূহ
 const PACKAGE_OPTIONS: readonly FilterOptionItem[] = [
   {
     id: "all",
-    label: "All Packages",
-    desc: "Show projects from all service tiers",
+    label: "All Categories",
+    desc: "Show all websites, tools & service tiers",
+  },
+  {
+    id: "business-site",
+    label: "Business Websites",
+    desc: "Clean websites for shops, clinics & brands",
+  },
+  {
+    id: "web-tool",
+    label: "Web Tools & Utilities",
+    desc: "Functional apps, CV builders & live trackers",
   },
   {
     id: "single-page",
@@ -54,7 +64,7 @@ export default function WebUniversePage(): React.ReactNode {
   const [activeTab, setActiveTab] = useState<WebTabType>("all");
   const [selectedPackage, setSelectedPackage] = useState<string>("all");
 
-  // 🎯 ফিল্টারিং লজিক (Grow Tech ট্যাবে own ও demo একসাথে থাকবে)
+  // 🎯 ফিল্টারিং লজিক (Source + Package + Category একসাথে সাপোর্ট করবে)
   const filteredProjects = useMemo(() => {
     return webProjectsData.filter((project) => {
       const matchesSource =
@@ -64,7 +74,9 @@ export default function WebUniversePage(): React.ReactNode {
           : project.source === "client");
 
       const matchesPackage =
-        selectedPackage === "all" || project.packageId === selectedPackage;
+        selectedPackage === "all" ||
+        project.packageId === selectedPackage ||
+        project.category === selectedPackage;
 
       return matchesSource && matchesPackage;
     });
@@ -76,7 +88,7 @@ export default function WebUniversePage(): React.ReactNode {
         <PortfolioTabs />
         <WebHeader />
 
-        {/* 🎛️ মাত্র কয়েক লাইনে রিইউজেবল ফিল্টার বার */}
+        {/* 🎛️ রিইউজেবল ফিল্টার বার */}
         <UniverseFilterBar
           tabs={WEB_TABS}
           activeTab={activeTab}
@@ -84,7 +96,7 @@ export default function WebUniversePage(): React.ReactNode {
           options={PACKAGE_OPTIONS}
           selectedOption={selectedPackage}
           onOptionChange={setSelectedPackage}
-          filterLabel="Package"
+          filterLabel="Category"
           layoutId="activeWebUniverseTabPill"
         />
 
@@ -111,7 +123,7 @@ export default function WebUniversePage(): React.ReactNode {
                   No projects match this selection
                 </p>
                 <p className="text-slate-500 text-xs mt-1 max-w-sm mx-auto">
-                  Try switching tabs or resetting the package filter to view
+                  Try switching tabs or resetting the category filter to view
                   more work.
                 </p>
               </div>

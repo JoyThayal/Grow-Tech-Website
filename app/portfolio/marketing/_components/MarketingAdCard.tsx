@@ -36,10 +36,10 @@ export default function MarketingAdCard({ project }: MarketingAdCardProps) {
             {/* হালকা হোভার শেড */}
             <div className="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition-colors duration-300" />
 
-            {/* ওপরে এক কোণায় মিনিমাল ব্যাজ (শুধু হোভার করলে আরও স্পষ্ট হবে) */}
+            {/* ওপরে এক কোণায় চ্যানেল / ক্লায়েন্ট ব্যাজ */}
             <div className="absolute top-2.5 left-2.5 z-10">
               <span className="px-2 py-0.5 rounded-full text-[10px] font-medium bg-black/60 backdrop-blur-md text-white/90">
-                {project.category === "own" ? "Grow Tech" : project.clientName}
+                {project.clientName || "Grow Tech"}
               </span>
             </div>
 
