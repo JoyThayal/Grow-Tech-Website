@@ -1,10 +1,11 @@
 import { MetadataRoute } from "next";
+import { completedAppProjects } from "./portfolio/app/data";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://digitalsolutions.thegrowtech.in";
   const lastModified = new Date();
 
-  const routes = [
+  const staticRoutes = [
     "",
     "/about",
     "/services",
@@ -17,14 +18,24 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/portfolio/app",
     "/portfolio/game",
     "/portfolio/marketing",
-    "/booking",
     "/contact",
   ];
 
-  return routes.map((route) => ({
+  const staticEntries: MetadataRoute.Sitemap = staticRoutes.map((route) => ({
     url: `${baseUrl}${route}`,
     lastModified,
     changeFrequency: route === "" ? "weekly" : "monthly",
     priority: route === "" ? 1.0 : route.startsWith("/services") ? 0.9 : 0.8,
   }));
+
+  const dynamicAppEntries: MetadataRoute.Sitemap = completedAppProjects.map(
+    (app) => ({
+      url: `${baseUrl}/portfolio/app/${app.slug}`,
+      lastModified,
+      changeFrequency: "monthly",
+      priority: 0.75,
+    }),
+  );
+
+  return [...staticEntries, ...dynamicAppEntries];
 }

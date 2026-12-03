@@ -16,7 +16,6 @@ import {
   ShieldCheck,
   Clock,
   RotateCcw,
-  Headphones,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase/client";
 import UniverseFilterBar, {
@@ -239,7 +238,7 @@ export default function ServicesPage() {
             CLEAR & TRANSPARENT PRICING
           </span>
           <h1 className="cabinet text-3xl sm:text-5xl font-extrabold tracking-tight">
-            <span className="gradient-text">Packages Built for Growth.</span>
+            <span className="gradient-text">Web Development Packages Built for Growth.</span>
           </h1>
           <p className="garet text-slate-400 text-sm sm:text-base">
             Choose a tailored package engineered with modern technology to scale

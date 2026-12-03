@@ -106,14 +106,14 @@ export default function EditorialShowcaseHero() {
             </div>
           ))}
 
-          {/* 🔥 ভিডিওর ওপর ওভারলে (Overlay) হিসেবে হেডিং */}
+          {/* 🔥 ভিডিওর ওপর ওভারলে (Overlay) হিসেবে হেডিং (Duplicate H1 এড়াতে <p> ব্যবহার করা হয়েছে) */}
           <div className="absolute z-20 flex items-center justify-center p-4">
-            <h1 className="text-xl sm:text-2xl tracking-tight leading-[1.1] uppercase font-bold text-white drop-shadow-lg">
+            <p className="text-xl sm:text-2xl tracking-tight leading-[1.1] uppercase font-bold text-white drop-shadow-lg">
               BUILD A DIGITAL BRAND <br />
               <span className="font-serif italic font-bold text-transparent bg-clip-text bg-linear-to-r from-cyan-300 via-blue-200 to-indigo-300">
                 PEOPLE ACTUALLY <br /> TRUST.
               </span>
-            </h1>
+            </p>
           </div>
         </div>
 
@@ -198,10 +198,9 @@ export default function EditorialShowcaseHero() {
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={() => setIsPaused(false)}
         >
-          {/* Main Showcase Image Frame: পিওর আর্ট ফ্রেম (সব অপ্রয়োজনীয় লেখা বাদ) */}
+          {/* Main Showcase Image Frame */}
           <div className="relative aspect-square w-full rounded-2xl overflow-hidden border border-cyan-500/20 bg-blue-950/40 backdrop-blur-xl p-2.5 sm:p-3 shadow-2xl group">
             <div className="relative w-full h-full rounded-xl overflow-hidden border border-cyan-500/20">
-              {/* ইমেজের মসৃণ ট্রানজিশন */}
               {showcaseItems.map((item, idx) => (
                 <div
                   key={item.id}
@@ -222,7 +221,6 @@ export default function EditorialShowcaseHero() {
                 </div>
               ))}
 
-              {/* কার্ডের কোণায় শুধু ১টি হালকা স্লিক গ্লাস কাউন্টার (ঐচ্ছিক, দেখতে খুব মডার্ন লাগে) */}
               <div className="absolute top-3 right-3 z-10">
                 <span className="text-[10px] font-mono px-2.5 py-1 rounded-full bg-[#081326]/80 backdrop-blur-md border border-white/10 text-cyan-300">
                   0{activeTab + 1} / 04

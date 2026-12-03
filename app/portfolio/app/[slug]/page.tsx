@@ -399,7 +399,7 @@ export default function AppDetailsPage({
               </div>
 
               {/* 📊 Compact Side-by-Side Score + 5-1 Progress Bars (Mobile & Desktop) */}
-              <div className="p-3.5 sm:p-4 rounded-2xl bg-white/[0.025] border border-white/8 grid grid-cols-12 gap-3 sm:gap-5 items-center">
+              <div className="p-3.5 sm:p-4 rounded-2xl bg-white/2.5 border border-white/8 grid grid-cols-12 gap-3 sm:gap-5 items-center">
                 {/* বামপাশে কম্প্যাক্ট বড় স্কোর */}
                 <div className="col-span-4 sm:col-span-3 flex flex-col items-center justify-center border-r border-white/8 pr-2.5 sm:pr-4">
                   <span className="cabinet text-3xl sm:text-4xl font-bold text-white leading-none">
@@ -457,7 +457,7 @@ export default function AppDetailsPage({
                   {reviewsList.slice(0, 2).map((review, index) => (
                     <div
                       key={review.id || index}
-                      className="p-3 sm:p-3.5 rounded-xl bg-white/[0.02] border border-white/6 space-y-1.5"
+                      className="p-3 sm:p-3.5 rounded-xl bg-white/2 border border-white/6 space-y-1.5"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2">

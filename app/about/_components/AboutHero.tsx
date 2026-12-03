@@ -29,9 +29,9 @@ export default function AboutSection() {
       </div>
 
       <div className="relative z-10 mx-auto max-w-5xl">
-        <h2 className="cabinet gradient-text mb-6 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl md:text-5xl">
+        <h1 className="cabinet gradient-text mb-6 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl md:text-5xl">
           Crafting Digital Excellence: Where Friendship Meets Innovation!
-        </h2>
+        </h1>
 
         <p className="garet text-sm leading-8 font-light text-gray-400 sm:text-base md:text-lg">
           We are a powerhouse team of dedicated developers and tech experts—

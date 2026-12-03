@@ -10,7 +10,6 @@ import {
   ArrowRight,
   Sparkles,
   Clock,
-  Code2,
   ShieldCheck,
   RotateCcw,
   Headphones,

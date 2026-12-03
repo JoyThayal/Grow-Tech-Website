@@ -7,14 +7,14 @@ import { SiWhatsapp } from "react-icons/si";
 
 export default function ContactSection(): React.ReactNode {
   return (
-    <section className="w-full text-white py-10 lg:py-20 px-5 sm:px-12 lg:px-15 flex flex-col items-center justify-center overflow-hidden">
+    <main className="w-full text-white py-10 lg:py-20 px-5 sm:px-12 lg:px-15 flex flex-col items-center justify-center overflow-hidden">
       {/* 🌟 Header Area */}
       <div className="text-center flex flex-col items-center mb-14">
         <span className="golden-tag mb-3">GET IN TOUCH</span>
 
-        <h2 className="cabinet text-4xl sm:text-5xl font-bold tracking-tight leading-tight">
+        <h1 className="cabinet text-4xl sm:text-5xl font-bold tracking-tight leading-tight">
           <span className="gradient-text">Connect With Expertise</span>
-        </h2>
+        </h1>
 
         <p className="garet text-slate-400 text-sm sm:text-base font-light max-w-xl mt-4 leading-relaxed">
           Have a vision? We have the technical precision to build it. Reach out
@@ -33,9 +33,9 @@ export default function ContactSection(): React.ReactNode {
             <Mail className="w-7 h-7" />
           </div>
 
-          <h3 className="cabinet text-xl font-bold text-white mb-2">
+          <h2 className="cabinet text-xl font-bold text-white mb-2">
             Email Inquiry
-          </h3>
+          </h2>
 
           <p className="garet text-slate-400 text-xs leading-relaxed mb-6 min-h-9">
             Drop us a line for project proposals and formal partnerships.
@@ -61,9 +61,9 @@ export default function ContactSection(): React.ReactNode {
             <SiWhatsapp className="w-7 h-7" />
           </div>
 
-          <h3 className="cabinet text-xl font-bold text-white mb-2">
+          <h2 className="cabinet text-xl font-bold text-white mb-2">
             WhatsApp Chat
-          </h3>
+          </h2>
 
           <p className="garet text-slate-400 text-xs leading-relaxed mb-6 min-h-9">
             Chat with our engineering team directly for instant consultation.
@@ -86,9 +86,9 @@ export default function ContactSection(): React.ReactNode {
             <PhoneCall className="w-7 h-7" />
           </div>
 
-          <h3 className="cabinet text-xl font-bold text-white mb-2">
+          <h2 className="cabinet text-xl font-bold text-white mb-2">
             Direct Call
-          </h3>
+          </h2>
 
           <p className="garet text-slate-400 text-xs leading-relaxed mb-6 min-h-9">
             Call us directly during active working hours for urgent queries.
@@ -113,7 +113,9 @@ export default function ContactSection(): React.ReactNode {
 
         <div className="flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#101426] border border-[#ffffff14] text-xs text-slate-300 garet">
           <MapPin className="w-3.5 h-3.5 text-[#c9a86a]" />
-          <span>Kolkata, India</span>
+          <span>
+            Netaji Nagar, Katakhal, Madhyamgram, Kolkata - 700132, India
+          </span>
         </div>
       </div>
 
@@ -136,6 +138,6 @@ export default function ContactSection(): React.ReactNode {
           <ArrowRight className="w-4 h-4" />
         </Link>
       </div>
-    </section>
+    </main>
   );
 }
