@@ -42,7 +42,7 @@ export default function ContactSection(): React.ReactNode {
           </p>
 
           <a
-            href="mailto:growtechofficials4@gmail.com"
+            href="mailto:official@thegrowtech.in"
             className="w-full py-3 px-4 rounded-xl bg-cyan-950/40 border border-cyan-500/60 text-cyan-400 font-bold text-xs flex items-center justify-center gap-2 transition-all hover:bg-cyan-500 hover:text-black hover:shadow-[0_0_20px_rgba(0,229,255,0.4)]"
           >
             <Send className="w-3.5 h-3.5" />
