@@ -3,7 +3,7 @@
 import React, { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Download, Copy, Check } from "lucide-react";
+import { Download, Share2, Check, ArrowUpRight } from "lucide-react";
 import {
   RiInstagramFill,
   RiYoutubeFill,
@@ -56,25 +56,90 @@ const socialClass =
 const emptySubscribe = () => () => {};
 
 // 🖼️ তোমার public ফোল্ডারে রাখা QR ছবির নাম এখানে দাও
-const QR_IMAGE_PATH = "/images/grow-tech-qr.png";
+const QR_IMAGE_PATH = "/images/qr-code.png";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
-  const [copied, setCopied] = useState(false);
+  const [sharedStatus, setSharedStatus] = useState<"idle" | "copied">("idle");
 
-  // 🌐 ব্রাউজার থেকে নিরাপদে আসল ওয়েবসাইট URL নেওয়া
+  // 🌐 ব্রাউজার থেকে নিরাপদে আসল ওয়েবসাইট URL নেওয়া
   const siteUrl = useSyncExternalStore(
     emptySubscribe,
     () => window.location.origin,
-    () => "https://grow-tech.vercel.app",
+    () => "https://digitalsolutions.thegrowtech.in",
   );
 
-  // 📋 ওয়েবসাইট লিংক কপি করার ফাংশন
-  const handleCopyLink = async () => {
+  // 📤 QR ছবির ক্যাপশনে লেখা ও লিংকসহ WhatsApp-এ শেয়ার করার ফাংশন
+  const handleShareWithQR = async () => {
+    const shareTitle = "Grow Tech Digital Solutions";
+    const shareText = `🌐 *Grow Tech Digital Solutions*\nWebsite, Mobile App, Game Development & Digital Marketing in Kolkata.\n\n🔗 Visit Website: ${siteUrl}`;
+
+    if (typeof navigator !== "undefined" && navigator.clipboard) {
+      navigator.clipboard.writeText(shareText).catch(() => {});
+    }
+
     try {
-      await navigator.clipboard.writeText(siteUrl);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      const img = new window.Image();
+      img.crossOrigin = "anonymous";
+      img.src = QR_IMAGE_PATH;
+
+      await new Promise((resolve, reject) => {
+        img.onload = resolve;
+        img.onerror = reject;
+      });
+
+      const canvas = document.createElement("canvas");
+      canvas.width = img.naturalWidth || 512;
+      canvas.height = img.naturalHeight || 512;
+      const ctx = canvas.getContext("2d");
+
+      if (ctx) {
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      }
+
+      const blob: Blob | null = await new Promise((resolve) =>
+        canvas.toBlob(resolve, "image/png"),
+      );
+
+      if (blob) {
+        const qrFile = new File([blob], "growtech-digital-qr.png", {
+          type: "image/png",
+        });
+
+        if (
+          typeof navigator !== "undefined" &&
+          navigator.canShare &&
+          navigator.canShare({ files: [qrFile] })
+        ) {
+          await navigator.share({
+            title: shareTitle,
+            text: shareText,
+            files: [qrFile],
+          });
+          return;
+        }
+      }
+
+      if (typeof navigator !== "undefined" && navigator.share) {
+        await navigator.share({
+          title: shareTitle,
+          text: shareText,
+          url: siteUrl,
+        });
+        return;
+      }
+    } catch (err) {
+      if (err instanceof Error && err.name === "AbortError") {
+        return;
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareText);
+      setSharedStatus("copied");
+      setTimeout(() => setSharedStatus("idle"), 2000);
     } catch {
       const textArea = document.createElement("textarea");
       textArea.value = siteUrl;
@@ -82,8 +147,8 @@ export default function Footer() {
       textArea.select();
       document.execCommand("copy");
       document.body.removeChild(textArea);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
+      setSharedStatus("copied");
+      setTimeout(() => setSharedStatus("idle"), 2000);
     }
   };
 
@@ -92,14 +157,19 @@ export default function Footer() {
       <div className="mx-auto max-w-7xl">
         {/* 📱 Mobile: 1 Col | 💻 Tablet (md): 12 Col (Split) | 🖥️ Desktop (lg): 12 Col (4+3+5) */}
         <div className="grid grid-cols-1 gap-10 pb-12 sm:gap-12 sm:pb-16 md:grid-cols-12">
-          {/* 1️⃣ Brand Section */}
+          {/* 1️⃣ Brand Section + Computer Solutions Cross-Link */}
           <div className="space-y-4 sm:space-y-5 md:col-span-12 lg:col-span-4">
-            <h2 className="cabinet flex items-center text-2xl sm:text-3xl font-black uppercase tracking-wider">
-              <span className="text-white">GROW</span>
-              <span className="text-cyan-400 drop-shadow-[0_0_12px_rgba(34,211,238,0.8)]">
-                TECH
-              </span>
-            </h2>
+            <div>
+              <h2 className="cabinet flex items-center text-2xl sm:text-3xl font-black uppercase tracking-wider">
+                <span className="text-white">GROW</span>
+                <span className="text-cyan-400 drop-shadow-[0_0_12px_rgba(34,211,238,0.8)]">
+                  TECH
+                </span>
+              </h2>
+              <p className="text-[10px] font-mono font-semibold tracking-[0.26em] text-[#c9a86a] uppercase mt-1">
+                DIGITAL SOLUTIONS
+              </p>
+            </div>
 
             <p className="garet max-w-md lg:max-w-sm text-xs sm:text-sm leading-relaxed font-light text-slate-400">
               At Grow Tech, we empower businesses with innovative technology
@@ -107,6 +177,21 @@ export default function Footer() {
               mission is to help clients grow through cutting-edge digital
               experiences.
             </p>
+
+            {/* 🔗 Grow Tech Computer Solutions ক্রস-লিংক বাটন */}
+            <div className="pt-1">
+              <a
+                href="https://computersolutions.thegrowtech.in"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-1.5 text-xs font-medium text-[#e2c285] hover:text-white bg-[#c9a86a]/10 hover:bg-[#c9a86a]/20 border border-[#c9a86a]/30 px-3.5 py-2 rounded-xl transition-all"
+              >
+                <span>
+                  Need Laptop Repair or Cyber Services? Visit Grow Tech Computer
+                </span>
+                <ArrowUpRight className="w-3.5 h-3.5 text-[#c9a86a] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform shrink-0" />
+              </a>
+            </div>
           </div>
 
           {/* 2️⃣ Quick Links Section */}
@@ -151,13 +236,12 @@ export default function Footer() {
               ))}
             </div>
 
-            {/* 📱 Responsive QR Code + Save & Copy Website Link Card */}
+            {/* 📱 Responsive QR Code + Save & Share with QR Card */}
             <div className="mt-4 flex items-center gap-3.5 sm:gap-4 rounded-2xl border border-slate-800/80 bg-[#0d1527]/90 p-3 sm:p-3.5 w-full max-w-md">
-              {/* সাদা ব্যাকগ্রাউন্ডসহ QR কোড */}
               <div className="relative h-18 w-18 sm:h-20 sm:w-20 shrink-0 overflow-hidden rounded-xl bg-white p-1.5 shadow-md">
                 <Image
                   src={QR_IMAGE_PATH}
-                  alt="Grow Tech Website QR Code"
+                  alt="Grow Tech Digital QR Code"
                   fill
                   className="object-contain p-1"
                   sizes="(max-width: 640px) 72px, 80px"
@@ -176,31 +260,29 @@ export default function Footer() {
 
                 {/* Action Buttons */}
                 <div className="flex flex-wrap items-center gap-2">
-                  {/* Direct Download QR Button */}
                   <a
                     href={QR_IMAGE_PATH}
-                    download="qr-code.png"
+                    download="growtech-digital-qr.png"
                     className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-cyan-400/30 bg-cyan-400/10 px-2.5 py-1.5 text-[11px] font-semibold text-cyan-300 transition-all hover:bg-cyan-400/20 active:scale-95 cursor-pointer"
                   >
                     <Download className="h-3.5 w-3.5 shrink-0" />
                     <span>Save QR</span>
                   </a>
 
-                  {/* Copy Link Button */}
                   <button
                     type="button"
-                    onClick={handleCopyLink}
-                    className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-slate-700 bg-slate-800/80 px-2.5 py-1.5 text-[11px] font-semibold text-slate-200 transition-all hover:border-slate-600 hover:bg-slate-800 active:scale-95 cursor-pointer"
+                    onClick={handleShareWithQR}
+                    className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-1.5 text-[11px] font-semibold text-emerald-300 transition-all hover:bg-emerald-500/20 active:scale-95 cursor-pointer"
                   >
-                    {copied ? (
+                    {sharedStatus === "copied" ? (
                       <>
                         <Check className="h-3.5 w-3.5 text-emerald-400 shrink-0" />
-                        <span className="text-emerald-400">Copied!</span>
+                        <span>Link Copied!</span>
                       </>
                     ) : (
                       <>
-                        <Copy className="h-3.5 w-3.5 text-slate-400 shrink-0" />
-                        <span>Copy Link</span>
+                        <Share2 className="h-3.5 w-3.5 shrink-0" />
+                        <span>Share</span>
                       </>
                     )}
                   </button>
@@ -215,8 +297,8 @@ export default function Footer() {
         <div className="garet text-center text-xs sm:text-sm font-light text-slate-500">
           © {currentYear}{" "}
           <span className="font-semibold text-white">Grow </span>
-          <span className="font-semibold text-cyan-400">Tech</span>. All rights
-          reserved.
+          <span className="font-semibold text-cyan-400">Tech</span> Digital
+          Solutions. All rights reserved.
         </div>
       </div>
     </footer>
