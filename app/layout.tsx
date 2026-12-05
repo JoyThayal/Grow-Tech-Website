@@ -197,7 +197,11 @@ export default function RootLayout({
         <TopGradientLoader />
         <Navbar />
         <ToastProvider>
-          <Suspense fallback={null}>{children}</Suspense>
+          <main className="flex-1 min-h-screen">
+            <Suspense fallback={<div className="min-h-screen bg-[#08101f]" />}>
+              {children}
+            </Suspense>
+          </main>
         </ToastProvider>
         <Footer />
 

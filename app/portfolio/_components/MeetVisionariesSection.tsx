@@ -96,13 +96,13 @@ export default function MeetVisionariesSection(): React.ReactNode {
               >
                 {/* 1️⃣ FRONT SIDE (Realistic Animated SVG Showcase) */}
                 <div className="absolute inset-0 h-full w-full rounded-3xl bg-[#ffffff08] border border-[#ffffff14] group-hover:border-[#c9a86a]/45 p-7 flex flex-col items-center justify-center text-center backface-hidden overflow-hidden transition-colors duration-500">
-                  {/* ব্যাকগ্রাউন্ড সূক্ষ্ম গোল্ডেন অ্যাম্বিয়েন্ট গ্লো */}
+                  {/* ব্যাকগ্রাউন্ড সূক্ষ্ম গোল্ডেন অ্যাম্বিয়েন্ট গ্লো */}
                   <div
                     aria-hidden="true"
                     className="absolute top-6 left-1/2 -translate-x-1/2 h-32 w-32 rounded-full bg-[#c9a86a]/15 blur-2xl pointer-events-none"
                   />
 
-                  {/* রিয়েলিস্টিক ৩ডি-শেডেড অ্যানিমেটেড SVG উইন্ডো */}
+                  {/* রিয়েলিস্টিক ৩ডি-শেডেড অ্যানিমেটেড SVG উইন্ডো */}
                   <div className="relative w-36 h-32 mb-5 flex items-center justify-center">
                     {member.id === "web" && <RealisticWebDevSVG />}
                     {member.id === "app" && <RealisticAppDevSVG />}
@@ -184,7 +184,7 @@ export default function MeetVisionariesSection(): React.ReactNode {
   );
 }
 
-/* 💻 ১. Joy Thayal: রিয়েলিস্টিক ৩ডি-শেডেড ল্যাপটপ ও লাইভ কোড টাইপিং SVG */
+/* 💻 ১. Joy Thayal: রিয়েলিস্টিক ৩ডি-শেডেড ল্যাপটপ ও লাইভ কোড টাইপিং SVG (Fixed Base) */
 function RealisticWebDevSVG() {
   const lines = [
     { x: 34, y: 34, w: 30, col: "#c9a86a", d: 0 },
@@ -206,14 +206,19 @@ function RealisticWebDevSVG() {
           <stop offset="100%" stopColor="#0f172a" />
         </linearGradient>
         <linearGradient id="macBase" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#334155" />
-          <stop offset="50%" stopColor="#94a3b8" />
-          <stop offset="100%" stopColor="#1e293b" />
+          <stop offset="0%" stopColor="#475569" />
+          <stop offset="50%" stopColor="#cbd5e1" />
+          <stop offset="100%" stopColor="#334155" />
+        </linearGradient>
+        <linearGradient id="macLip" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#1e293b" />
+          <stop offset="50%" stopColor="#64748b" />
+          <stop offset="100%" stopColor="#0f172a" />
         </linearGradient>
       </defs>
 
       {/* ফ্লোর শ্যাডো */}
-      <ellipse cx="65" cy="96" rx="52" ry="6" fill="#000000" opacity="0.65" />
+      <ellipse cx="65" cy="96" rx="56" ry="6" fill="#000000" opacity="0.65" />
 
       {/* ল্যাপটপ স্ক্রিন ফ্রেম */}
       <rect
@@ -267,14 +272,29 @@ function RealisticWebDevSVG() {
         transition={{ duration: 0.8, repeat: Infinity }}
       />
 
-      {/* অ্যালুমিনিয়াম বেস ও থাম্ব নচ */}
-      <path d="M 10 78 L 120 78 L 114 86 L 16 86 Z" fill="url(#macBase)" />
-      <rect x="55" y="78" width="20" height="2.5" rx="1" fill="#0f172a" />
+      {/* ✅ সঠিক ৩ডি পার্সপেক্টিভ বেস (পেছনে সরু, সামনে চওড়া) */}
+      <path d="M 20 78 L 110 78 L 122 87 L 8 87 Z" fill="url(#macBase)" />
+      {/* কিবোর্ড ও ট্র্যাকপ্যাড স্লট */}
+      <polygon
+        points="26,80 104,80 108,83.5 22,83.5"
+        fill="#0f172a"
+        opacity="0.85"
+      />
+      {/* সামনের পুরু মেটালিক কিনারা (Front Edge + Thumb Notch) */}
+      <rect
+        x="8"
+        y="87"
+        width="114"
+        height="3.5"
+        rx="1.5"
+        fill="url(#macLip)"
+      />
+      <rect x="55" y="87" width="20" height="2" rx="1" fill="#090d16" />
     </svg>
   );
 }
 
-/* 📱 ২. Aman Shaw: রিয়েলিস্টিক ৩ডি স্মার্টফোন ও অ্যানিমেটেড অ্যাপ UI SVG */
+/* 📱 ২. Aman Shaw: রিয়েলিস্টিক ৩ডি স্মার্টফোন ও অ্যানিমেটেড অ্যাপ UI SVG */
 function RealisticAppDevSVG() {
   return (
     <svg
@@ -376,7 +396,7 @@ function RealisticAppDevSVG() {
   );
 }
 
-/* 🎮 ৩. Bijoy Thayal: রিয়েলিস্টিক ৩ডি গেম কন্ট্রোলার ও পালসিং বাটন SVG */
+/* 🎮 ৩. Bijoy Thayal: রিয়েলিস্টিক ৩ডি গেম কন্ট্রোলার ও পালসিং বাটন SVG */
 function RealisticGameDevSVG() {
   return (
     <svg
@@ -429,7 +449,7 @@ function RealisticGameDevSVG() {
           transition={{ duration: 2, repeat: Infinity }}
         />
 
-        {/* থাম্ব জয়স্টিক (অ্যানিমেটেড নড়াচড়া) */}
+        {/* থাম্ব জয়স্টিক (অ্যানিমেটেড নড়াচড়া) */}
         <circle
           cx="49"
           cy="54"
@@ -457,7 +477,7 @@ function RealisticGameDevSVG() {
         />
         <circle cx="81" cy="54" r="4" fill="#334155" />
 
-        {/* ডানদিকের গ্লোয়িং অ্যাকশন বাটন (Triangle, Circle, Cross, Square) */}
+        {/* ডানদিকের গ্লোয়িং অ্যাকশন বাটন (Triangle, Circle, Cross, Square) */}
         <motion.circle
           cx="95"
           cy="38"

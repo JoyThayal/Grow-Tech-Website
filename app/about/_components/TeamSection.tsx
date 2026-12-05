@@ -100,7 +100,7 @@ export default function TeamSection() {
   );
 }
 
-/* 💻 ১. Joy Thayal: রিয়েলিস্টিক ৩ডি-শেডেড ল্যাপটপ ও লাইভ কোড টাইপিং */
+/* 💻 ১. Joy Thayal: রিয়েলিস্টিক ৩ডি-শেডেড ল্যাপটপ ও লাইভ কোড টাইপিং */
 function RealisticLaptopSVG() {
   const lines = [
     { x: 34, y: 34, w: 30, col: "#c9a86a", d: 0 },
@@ -122,14 +122,21 @@ function RealisticLaptopSVG() {
           <stop offset="100%" stopColor="#0f172a" />
         </linearGradient>
         <linearGradient id="teamMacBase" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#334155" />
-          <stop offset="50%" stopColor="#94a3b8" />
-          <stop offset="100%" stopColor="#1e293b" />
+          <stop offset="0%" stopColor="#475569" />
+          <stop offset="50%" stopColor="#cbd5e1" />
+          <stop offset="100%" stopColor="#334155" />
+        </linearGradient>
+        <linearGradient id="teamMacLip" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0%" stopColor="#1e293b" />
+          <stop offset="50%" stopColor="#64748b" />
+          <stop offset="100%" stopColor="#0f172a" />
         </linearGradient>
       </defs>
 
-      <ellipse cx="65" cy="96" rx="52" ry="6" fill="#000000" opacity="0.65" />
+      {/* ফ্লোর শ্যাডো */}
+      <ellipse cx="65" cy="96" rx="56" ry="6" fill="#000000" opacity="0.65" />
 
+      {/* ল্যাপটপ স্ক্রিন ফ্রেম */}
       <rect
         x="22"
         y="16"
@@ -143,10 +150,12 @@ function RealisticLaptopSVG() {
       />
       <rect x="26" y="20" width="78" height="53" rx="3" fill="#070a12" />
 
+      {/* টপ উইন্ডো ডটস */}
       <circle cx="32" cy="25" r="1.6" fill="#ef4444" />
       <circle cx="37" cy="25" r="1.6" fill="#f59e0b" />
       <circle cx="42" cy="25" r="1.6" fill="#10b981" />
 
+      {/* লাইভ টাইপিং কোড লাইনস */}
       {lines.map((l, idx) => (
         <motion.rect
           key={idx}
@@ -166,6 +175,7 @@ function RealisticLaptopSVG() {
         />
       ))}
 
+      {/* ব্লিঙ্কিং কার্সর */}
       <motion.rect
         x="90"
         y="63.5"
@@ -177,8 +187,24 @@ function RealisticLaptopSVG() {
         transition={{ duration: 0.8, repeat: Infinity }}
       />
 
-      <path d="M 10 78 L 120 78 L 114 86 L 16 86 Z" fill="url(#teamMacBase)" />
-      <rect x="55" y="78" width="20" height="2.5" rx="1" fill="#0f172a" />
+      {/* ✅ সঠিক ৩ডি পার্সপেক্টিভ বেস (পেছনে সরু, সামনে চওড়া) */}
+      <path d="M 20 78 L 110 78 L 122 87 L 8 87 Z" fill="url(#teamMacBase)" />
+      {/* কিবোর্ড ও ট্র্যাকপ্যাড স্লট */}
+      <polygon
+        points="26,80 104,80 108,83.5 22,83.5"
+        fill="#0f172a"
+        opacity="0.85"
+      />
+      {/* সামনের পুরু মেটালিক কিনারা (Front Edge + Thumb Notch) */}
+      <rect
+        x="8"
+        y="87"
+        width="114"
+        height="3.5"
+        rx="1.5"
+        fill="url(#teamMacLip)"
+      />
+      <rect x="55" y="87" width="20" height="2" rx="1" fill="#090d16" />
     </svg>
   );
 }
