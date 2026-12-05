@@ -11,6 +11,7 @@ import { ToastProvider } from "@/components/ui/Toast";
 import { Suspense } from "react";
 import GlobalClickSpark from "@/components/ui/GlobalClickSpark";
 import ScrollToTop from "@/components/common/ScrollToTop";
+import AnalyticsTracker from "@/components/AnalyticsTracker";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -207,6 +208,10 @@ export default function RootLayout({
 
         {/* 📊 Google Analytics 4 */}
         <GoogleAnalytics gaId="G-YMNT3DLTS1" />
+
+        <Suspense fallback={null}>
+          <AnalyticsTracker site="digital-solutions" />
+        </Suspense>
 
         <ScrollToTop />
       </body>
