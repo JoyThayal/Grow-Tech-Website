@@ -22,14 +22,14 @@ const quickLinks = [
 const socialLinks = [
   {
     name: "Instagram",
-    href: "https://www.instagram.com/growtech_official?vrfl=eW00a3MxbmpqZ2Fl",
+    href: "https://www.instagram.com/growtech_digital_solution",
     icon: RiInstagramFill,
     hover:
       "hover:bg-gradient-to-tr hover:from-amber-500 hover:via-rose-500 hover:to-purple-600 hover:text-white hover:shadow-[0_0_20px_rgba(225,29,72,0.6)]",
   },
   {
     name: "YouTube",
-    href: "https://www.youtube.com/@grow_tech_company",
+    href: "https://youtube.com/@growtech_digital_solutions?si=P9myx7B7e44Oo3jD",
     icon: RiYoutubeFill,
     hover:
       "hover:bg-red-600 hover:text-white hover:shadow-[0_0_20px_rgba(220,38,38,0.7)]",
@@ -43,7 +43,7 @@ const socialLinks = [
   },
   {
     name: "Facebook",
-    href: "https://www.facebook.com/share/1FK2QHEyni/",
+    href: "https://www.facebook.com/profile.php?id=61596985884906",
     icon: RiFacebookCircleFill,
     hover:
       "hover:bg-blue-600 hover:text-white hover:shadow-[0_0_20px_rgba(37,99,235,0.7)]",

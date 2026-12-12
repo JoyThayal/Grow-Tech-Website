@@ -47,7 +47,7 @@ export default function Navbar() {
       const originalTouchAction = document.body.style.touchAction;
 
       document.body.style.overflow = "hidden";
-      document.body.style.touchAction = "none"; // আইওএস সাফারি রাবার-ব্যান্ড স্ক্রোলিং আটকায়
+      document.body.style.touchAction = "none";
 
       return () => {
         document.body.style.overflow = originalOverflow;
@@ -65,21 +65,37 @@ export default function Navbar() {
   return (
     <>
       <header className="sticky top-0 z-50 border-b border-[#1c2d66] bg-[#08101f]/85 backdrop-blur-xl">
-        <nav className="relative mx-auto flex h-16 md:h-20 items-center justify-between px-4 sm:px-6 lg:px-12">
-          {/* Logo */}
-          <Link href="/" onClick={closeMenu} className="shrink-0">
+        <nav className="relative mx-auto flex h-16 md:h-20 items-center justify-between gap-2 px-4 sm:px-6 lg:px-12">
+          {/* Logo + Digital Solutions Brand Tag */}
+          <Link
+            href="/"
+            onClick={closeMenu}
+            className="flex items-center gap-1.5 sm:gap-3 group min-w-0 shrink"
+          >
             <Image
               src="/images/grow-horizontal.png"
               width={140}
               height={40}
               priority
               alt="Grow Tech Logo"
-              className="w-28 sm:w-32 md:w-36 h-auto"
+              className="w-20 sm:w-28 md:w-32 h-auto shrink-0"
             />
+
+            <div className="flex items-center gap-1.5 sm:gap-3 min-w-0">
+              <span className="h-4 sm:h-6 w-px bg-white/20 shrink-0" />
+              <div className="flex flex-col leading-none min-w-0">
+                <span className="text-[9px] sm:text-[11px] lg:text-xs font-mono font-bold tracking-widest sm:tracking-[0.2em] uppercase bg-linear-to-r from-cyan-300 via-white to-cyan-200 bg-clip-text text-transparent group-hover:from-cyan-200 group-hover:to-cyan-400 transition-all truncate">
+                  Digital Solutions
+                </span>
+                <span className="hidden xl:block text-[9px] font-mono tracking-[0.16em] text-slate-400 uppercase mt-1 truncate">
+                  Web · Apps · Games · Marketing
+                </span>
+              </div>
+            </div>
           </Link>
 
           {/* 💻 Desktop Navigation Links */}
-          <div className="absolute left-1/2 -translate-x-1/2 hidden md:flex items-center gap-8 text-sm font-medium">
+          <div className="hidden lg:flex items-center gap-7 text-sm font-medium shrink-0">
             {NAV_LINKS.map((link) => {
               const active = isLinkActive(link.href, link.exact);
               return (
@@ -99,7 +115,7 @@ export default function Navbar() {
           </div>
 
           {/* 💻 Desktop Actions */}
-          <div className="hidden md:flex items-center gap-3 shrink-0">
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
             {authLoading ? (
               <div className="w-24 h-9 rounded-xl bg-[#132247]/40 animate-pulse" />
             ) : user ? (
@@ -137,8 +153,8 @@ export default function Navbar() {
             </Button>
           </div>
 
-          {/* 📱 Mobile Actions */}
-          <div className="flex items-center gap-2.5 md:hidden">
+          {/* 📱 Mobile & Tablet Actions */}
+          <div className="flex items-center gap-2 sm:gap-2.5 lg:hidden shrink-0">
             <Link
               href="/contact"
               onClick={closeMenu}
@@ -190,7 +206,7 @@ export default function Navbar() {
           </div>
         </nav>
 
-        {/* 📱 ভাসমান মেনু (Header-এর ভেতরে absolute) */}
+        {/* 📱 ভাসমান মেনু */}
         <AnimatePresence>
           {isOpen && (
             <motion.div
@@ -203,7 +219,7 @@ export default function Navbar() {
                 damping: 35,
                 mass: 0.7,
               }}
-              className="absolute top-full left-0 right-0 z-50 overflow-hidden border-b border-[#1c2d66] bg-[#0a1128]/95 shadow-[0_20px_40px_rgba(0,0,0,0.6)] backdrop-blur-2xl md:hidden transform-gpu will-change-transform"
+              className="absolute top-full left-0 right-0 z-50 overflow-hidden border-b border-[#1c2d66] bg-[#0a1128]/95 shadow-[0_20px_40px_rgba(0,0,0,0.6)] backdrop-blur-2xl lg:hidden transform-gpu will-change-transform"
             >
               <div className="px-4 py-4 space-y-1">
                 {NAV_LINKS.map((link, index) => {
@@ -269,7 +285,7 @@ export default function Navbar() {
         </AnimatePresence>
       </header>
 
-      {/* 🌑 সম্পূর্ণ স্ক্রিনের ব্যাকড্রপ (Header-এর বাইরে z-40 হিসেবে থাকবে) */}
+      {/* 🌑 সম্পূর্ণ স্ক্রিনের ব্যাকড্রপ */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
@@ -278,7 +294,7 @@ export default function Navbar() {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
             onClick={closeMenu}
-            className="fixed inset-0 z-40 bg-slate-950/70 backdrop-blur-xs md:hidden"
+            className="fixed inset-0 z-40 bg-slate-950/70 backdrop-blur-xs lg:hidden"
           />
         )}
       </AnimatePresence>
