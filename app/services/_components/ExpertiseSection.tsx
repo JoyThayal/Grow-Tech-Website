@@ -36,7 +36,7 @@ const services: ServiceItem[] = [
     imageSrc: "/services-images/web-development.png",
     IconComponent: Globe,
     glowColor:
-      "group-hover:border-cyan-400/60 group-hover:shadow-[0_0_35px_rgba(0,229,255,0.2)]",
+      "hover:border-cyan-400/60 hover:shadow-[0_0_35px_rgba(0,229,255,0.2)]",
     badgeColor: "border-cyan-400/30 bg-cyan-950/50 text-cyan-300",
     accentText: "text-cyan-400",
   },
@@ -50,7 +50,7 @@ const services: ServiceItem[] = [
     imageSrc: "/services-images/app-development.png",
     IconComponent: Smartphone,
     glowColor:
-      "group-hover:border-indigo-400/60 group-hover:shadow-[0_0_35px_rgba(99,102,241,0.2)]",
+      "hover:border-indigo-400/60 hover:shadow-[0_0_35px_rgba(99,102,241,0.2)]",
     badgeColor: "border-indigo-400/30 bg-indigo-950/50 text-indigo-300",
     accentText: "text-indigo-400",
   },
@@ -64,7 +64,7 @@ const services: ServiceItem[] = [
     imageSrc: "/services-images/game-development.png",
     IconComponent: Gamepad2,
     glowColor:
-      "group-hover:border-purple-400/60 group-hover:shadow-[0_0_35px_rgba(168,85,247,0.2)]",
+      "hover:border-purple-400/60 hover:shadow-[0_0_35px_rgba(168,85,247,0.2)]",
     badgeColor: "border-purple-400/30 bg-purple-950/50 text-purple-300",
     accentText: "text-purple-400",
   },
@@ -78,7 +78,7 @@ const services: ServiceItem[] = [
     imageSrc: "/services-images/digital-marketing.png",
     IconComponent: TrendingUp,
     glowColor:
-      "group-hover:border-amber-400/60 group-hover:shadow-[0_0_35px_rgba(245,158,11,0.2)]",
+      "hover:border-amber-400/60 hover:shadow-[0_0_35px_rgba(245,158,11,0.2)]",
     badgeColor: "border-amber-400/30 bg-amber-950/50 text-amber-300",
     accentText: "text-amber-400",
   },
@@ -104,15 +104,16 @@ export default function ExpertiseSection() {
           </p>
         </div>
 
-        {/* 🚀 ৪টি কার্ড গ্রিড (ডেস্কটপে ৪ কলাম, ট্যাবলেটে ২ কলাম, মোবাইলে ১ কলাম) */}
+        {/* 🚀 ৪টি ক্লিকেবল কার্ড গ্রিড */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
           {services.map((service) => {
             const Icon = service.IconComponent;
 
             return (
-              <div
+              <Link
                 key={service.id}
-                className={`group relative flex flex-col justify-between rounded-3xl border border-[#1c2d66] bg-[#0c1533]/80 p-5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 hover:bg-[#0e1838] ${service.glowColor}`}
+                href={service.href}
+                className={`group relative flex flex-col justify-between rounded-3xl border border-[#1c2d66] bg-[#0c1533]/80 p-5 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1.5 hover:bg-[#0e1838] active:scale-[0.98] cursor-pointer ${service.glowColor}`}
               >
                 <div>
                   {/* 🖼️ ইমেজ কন্টেইনার (16:9 ব্যানার) */}
@@ -144,7 +145,7 @@ export default function ExpertiseSection() {
                   </div>
 
                   {/* টেক্সট ডিটেইলস */}
-                  <h3 className="cabinet text-xl font-bold text-white mb-2 group-hover:text-white transition-colors">
+                  <h3 className="cabinet text-xl font-bold text-white mb-2 group-hover:text-cyan-200 transition-colors">
                     {service.title}
                   </h3>
 
@@ -153,17 +154,14 @@ export default function ExpertiseSection() {
                   </p>
                 </div>
 
-                {/* বাটন */}
+                {/* বাটন ভিজ্যুয়াল (গোটা কার্ডই ক্লিকেবল) */}
                 <div className="pt-3 border-t border-white/5 mt-auto">
-                  <Link
-                    href={service.href}
-                    className="w-full py-2.5 px-4 rounded-xl bg-[#121f48] hover:bg-white hover:text-slate-950 text-slate-200 border border-[#1c2d66] hover:border-white text-xs font-bold flex items-center justify-center gap-2 transition-all active:scale-95 shadow-sm"
-                  >
+                  <div className="w-full py-2.5 px-4 rounded-xl bg-[#121f48] group-hover:bg-white group-hover:text-slate-950 text-slate-200 border border-[#1c2d66] group-hover:border-white text-xs font-bold flex items-center justify-center gap-2 transition-all shadow-sm">
                     <span>View Pricing & Packages</span>
                     <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                  </Link>
+                  </div>
                 </div>
-              </div>
+              </Link>
             );
           })}
         </div>
