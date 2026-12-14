@@ -1,7 +1,15 @@
 "use client";
 
 import React, { useState } from "react";
-import { User, Mail, Lock, Eye, EyeOff, ArrowRight } from "lucide-react";
+import {
+  User,
+  Mail,
+  Lock,
+  Eye,
+  EyeOff,
+  ArrowRight,
+  AlertCircle,
+} from "lucide-react";
 import { supabase } from "@/lib/supabase/client";
 
 export default function SignupForm() {
@@ -9,15 +17,24 @@ export default function SignupForm() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
+  const [termsError, setTermsError] = useState(false);
   const [loading, setLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
     setErrorMessage(null);
     setSuccessMessage(null);
+
+    if (!agreedToTerms) {
+      setTermsError(true);
+      return;
+    }
+    setTermsError(false);
+
+    setLoading(true);
 
     try {
       const { error } = await supabase.auth.signUp({
@@ -121,6 +138,58 @@ export default function SignupForm() {
             )}
           </button>
         </div>
+      </div>
+
+      {/* ✅ Terms & Conditions + Privacy Policy Checkbox */}
+      <div
+        className={`p-3 rounded-xl border transition-colors ${
+          termsError
+            ? "bg-rose-950/30 border-rose-500/60"
+            : "bg-[#132247]/40 border-[#273e7d]/80"
+        }`}
+      >
+        <label className="flex items-start gap-2.5 cursor-pointer select-none">
+          <input
+            type="checkbox"
+            checked={agreedToTerms}
+            onChange={(e) => {
+              setAgreedToTerms(e.target.checked);
+              if (e.target.checked) setTermsError(false);
+            }}
+            className="mt-0.5 w-3.5 h-3.5 rounded border-[#273e7d] bg-[#0a1128] accent-cyan-400 cursor-pointer shrink-0"
+          />
+          <span className="text-[11px] text-slate-300 leading-relaxed">
+            I agree to the{" "}
+            <a
+              href="/terms"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-cyan-400 hover:underline underline-offset-2"
+            >
+              Terms &amp; Conditions
+            </a>{" "}
+            and{" "}
+            <a
+              href="/privacy-policy"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-semibold text-cyan-400 hover:underline underline-offset-2"
+            >
+              Privacy Policy
+            </a>{" "}
+            of Grow Tech Digital Solutions.
+          </span>
+        </label>
+
+        {termsError && (
+          <p className="text-[10.5px] font-mono text-rose-400 mt-1.5 pl-6 flex items-center gap-1">
+            <AlertCircle className="w-3 h-3 shrink-0" />
+            <span>
+              Please accept the Terms &amp; Conditions and Privacy Policy to
+              create an account.
+            </span>
+          </p>
+        )}
       </div>
 
       {/* Submit Button */}

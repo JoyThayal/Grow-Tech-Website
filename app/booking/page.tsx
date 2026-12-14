@@ -9,6 +9,7 @@ import {
   TrendingUp,
   Send,
   ShieldCheck,
+  AlertCircle,
 } from "lucide-react";
 import { supabase } from "@/lib/supabase/client";
 import { useToast } from "@/components/ui/Toast";
@@ -73,6 +74,8 @@ function BookingForm() {
   const [clientEmail, setClientEmail] = useState("");
   const [phone, setPhone] = useState("");
   const [notes, setNotes] = useState("");
+  const [agreedToTerms, setAgreedToTerms] = useState(false);
+  const [termsTouched, setTermsTouched] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [showSuccessModal, setShowSuccessModal] = useState(false);
 
@@ -125,10 +128,13 @@ function BookingForm() {
           : "",
   };
 
+  const showTermsError = termsTouched && !agreedToTerms;
+
   const isFormValid =
     !errors.name &&
     !errors.email &&
     !errors.phone &&
+    agreedToTerms &&
     clientName.trim().length > 0 &&
     clientEmail.trim().length > 0 &&
     phone.trim().length === 10;
@@ -139,6 +145,8 @@ function BookingForm() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setTouched({ name: true, email: true, phone: true });
+    setTermsTouched(true);
+
     if (!isFormValid || !user) return;
 
     setSubmitting(true);
@@ -263,6 +271,58 @@ function BookingForm() {
           />
         </div>
 
+        {/* ✅ Terms & Conditions + Privacy Policy Checkbox */}
+        <div
+          className={`p-3.5 rounded-xl border transition-colors ${
+            showTermsError
+              ? "bg-rose-950/30 border-rose-500/60"
+              : "bg-[#0a1128]/70 border-[#1c2d66]"
+          }`}
+        >
+          <label className="flex items-start gap-2.5 cursor-pointer select-none">
+            <input
+              type="checkbox"
+              checked={agreedToTerms}
+              onChange={(e) => {
+                setAgreedToTerms(e.target.checked);
+                if (!termsTouched) setTermsTouched(true);
+              }}
+              className="mt-0.5 w-3.5 h-3.5 rounded border-[#1c2d66] bg-[#0a1128] accent-cyan-400 cursor-pointer shrink-0"
+            />
+            <span className="text-[11px] text-slate-300 leading-relaxed">
+              I agree to the{" "}
+              <a
+                href="/terms"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-cyan-400 hover:underline underline-offset-2"
+              >
+                Terms &amp; Conditions
+              </a>{" "}
+              and{" "}
+              <a
+                href="/privacy-policy"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-cyan-400 hover:underline underline-offset-2"
+              >
+                Privacy Policy
+              </a>{" "}
+              of Grow Tech Digital Solutions. *
+            </span>
+          </label>
+
+          {showTermsError && (
+            <p className="text-[10.5px] font-mono text-rose-400 mt-2 pl-6 flex items-center gap-1 animate-in fade-in duration-200">
+              <AlertCircle className="w-3 h-3 shrink-0" />
+              <span>
+                Please accept the Terms &amp; Conditions and Privacy Policy to
+                continue.
+              </span>
+            </p>
+          )}
+        </div>
+
         <div className="p-3 rounded-xl bg-[#0a1128]/70 border border-[#1c2d66] flex items-center gap-2.5">
           <ShieldCheck className="w-4 h-4 text-cyan-400 shrink-0" />
           <p className="text-[11px] text-slate-400">
@@ -272,23 +332,18 @@ function BookingForm() {
           </p>
         </div>
 
+        {/* 🚀 প্রফেশনাল সাবমিট বাটন: সবসময় ক্লিকেবল, ক্লিক করলেই সব খালি ঘরের এরর দেখাবে */}
         <button
           type="submit"
-          disabled={!isFormValid || submitting}
-          className={`w-full flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-bold text-xs uppercase tracking-wider transition-all duration-200 ${
-            isFormValid && !submitting
-              ? "bg-cyan-400 text-slate-950 hover:bg-cyan-300 shadow-[0_0_20px_rgba(0,229,255,0.35)] cursor-pointer active:scale-[0.99]"
-              : "bg-slate-800/80 text-slate-500 border border-slate-700/50 cursor-not-allowed opacity-60"
-          }`}
+          disabled={submitting}
+          className="w-full flex items-center justify-center gap-2 py-3 px-6 rounded-xl font-bold text-xs uppercase tracking-wider transition-all duration-200 bg-cyan-400 text-slate-950 hover:bg-cyan-300 shadow-[0_0_20px_rgba(0,229,255,0.35)] cursor-pointer active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed"
         >
           {submitting ? (
             <span>Saving Order...</span>
           ) : (
             <>
               <span>Confirm Booking</span>
-              <Send
-                className={`w-3.5 h-3.5 ${isFormValid ? "text-slate-950" : "text-slate-500"}`}
-              />
+              <Send className="w-3.5 h-3.5 text-slate-950" />
             </>
           )}
         </button>
